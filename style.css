@@ -119,7 +119,7 @@ li {
 }
 
 /* Shared centred containers */
-#hero,
+#home,
 #about,
 #services,
 #testimonials,
@@ -293,7 +293,7 @@ header {
 /* =========================
 HERO
 ========================= */
-#hero {
+#home {
     display: grid;
     grid-template-columns: 0.9fr 1.1fr;
     justify-items: center;
@@ -2536,7 +2536,7 @@ RESPONSIVE
         display: block;
     }
 
-    #hero {
+    #home {
         grid-template-columns: 1fr;
         gap: 28px;
         padding: 20px 28px 54px;
