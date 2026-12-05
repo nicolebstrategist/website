@@ -371,7 +371,7 @@ HERO
     align-self: center;
     margin-top: 20px;
     margin-bottom: 40px;
-    display: none;
+    display: inline-flex;
 }
 
 .hero-text h1 {
