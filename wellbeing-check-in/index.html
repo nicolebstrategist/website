@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A private, two-minute well-being check-in to help you reflect on your energy, habits, and priorities.">
+    <title>Well-being Check-in | Nicole Badotti</title>
+    <link rel="canonical" href="https://www.nicolebadotti.com/wellbeing-check-in/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Montserrat:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="./check-in.css">
+    <script src="./vendor/jspdf.umd.min.js" defer></script>
+    <script src="./check-in.js" defer></script>
+</head>
+<body class="check-in-page">
+    <header class="checkin-header">
+        <a class="checkin-brand" href="/" aria-label="Nicole Badotti, home">
+            <img src="/Images/logo.svg" alt="Nicole Badotti">
+        </a>
+        <a class="checkin-home-link" href="/">Back to home</a>
+    </header>
+
+    <p id="checkin-announcement" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+    <main id="checkin-app" class="checkin-app" aria-label="Well-being check-in">
+        <p class="checkin-loading">Loading your check-in…</p>
+    </main>
+    <noscript>
+        <p class="checkin-noscript">Please enable JavaScript to use this private check-in. Your answers are processed only in this browser.</p>
+    </noscript>
+
+    <footer class="checkin-footer">
+        <p class="checkin-disclaimer">This is a self-reflection exercise, not a clinical assessment or validated health measurement.</p>
+        <nav class="checkin-legal" aria-label="Legal links">
+            <a href="/conditions.html#terms-of-use">Terms of Use</a>
+            <a href="/conditions.html#disclaimer">Disclaimer</a>
+            <a href="/conditions.html#cookie-policy">Cookie Policy</a>
+            <a href="/conditions.html#privacy">Privacy</a>
+        </nav>
+    </footer>
+</body>
+</html>
