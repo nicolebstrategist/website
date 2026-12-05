@@ -4,19 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nicole Badotti | Health and Wellness Coach | Self-Respect and Wellbeing</title>
+    <title>Nicole Badotti | Health and Wellness Coach</title>
 
     <!-- SEO Meta tags -->
     <meta name="description" content="Nicole Badotti is a UKIHCA-approved Health and Wellness Coach helping women move from overwhelm, self-criticism and disconnection to clarity, confidence and self-respect." />
-    <meta name="keywords" content="health and wellness coach, self-respect, wellbeing coach, burnout, overwhelm, women, coaching UK, coaching Brazil" />
     <meta name="author" content="Nicole Badotti" />
+
+    <link rel="canonical" href="https://www.nicolebadotti.com/">
+    <meta property="og:locale" content="en_GB">
 
     <!-- Social Media Meta Tags -->
     <meta property="og:title" content="Nicole Badotti | Health and Wellness Coach"/>
     <meta property="og:description" content="I help women treat themselves with the kindness and respect with which they treat everyone else." />
     <meta property="og:image" content="https://www.nicolebadotti.com/Images/nicolebadotti.webp" />
-    <meta property="og:url" content="https://www.nicolebadotti.com" />
+    <meta property="og:url" content="https://www.nicolebadotti.com/" />
     <meta property="og:type" content="website" />
+    <meta property="og:image:alt" content="Nicole Badotti, Health and Wellness Coach" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Favicon -->
     <link rel="shortcut icon" href="/Images/favicon.ico" type="image/x-icon">
@@ -24,13 +28,33 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Montserrat:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
 
     <link rel="preload" as="image" href="/Images/nicolebadotti.webp">
 
     <!-- CSS external file -->
     <link rel="stylesheet" href="./style.css">
+
+    <!-- Consent Mode defaults must run before any Google Analytics request. -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        (function () {
+            var denied = {
+                ad_storage: "denied",
+                analytics_storage: "denied",
+                personalization_storage: "denied",
+                functionality_storage: "denied",
+                security_storage: "granted"
+            };
+            try {
+                var saved = JSON.parse(localStorage.getItem("consentMode") || "null");
+                if (saved && typeof saved === "object") denied = Object.assign(denied, saved);
+            } catch (_) {}
+            window.gtag("consent", "default", denied);
+        }());
+    </script>
 
     <!-- Schema Markup -->
     <script type="application/ld+json">
@@ -44,27 +68,19 @@
         "https://www.linkedin.com/in/nicolebadotti/",
         "https://www.instagram.com/nicolebadotti"
     ],
-    "description": "UKIHCA-approved Health and Wellness Coach helping women move from overwhelm and self-criticism to clarity, confidence and self-respect.",
+    "description": "UKIHCA-approved Health and Wellness Coach helping women who feel tired and overwhelmed get their energy and confidence back.",
     "knowsLanguage": ["en", "pt-BR", "fr"]
     }
     </script>
 </head>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9GS43Z8V3T"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-9GS43Z8V3T');
-</script>
-
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Navigation Bar -->
     <header>
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Main navigation">
             <div class="logo">
-                <a href="./index.html"><img src="/Images/logo.svg" alt="navbar logo" title="Nicole Badotti | Self-Respect and Wellbeing"></a>
+                <a href="./index.html"><img src="/Images/logo.svg" alt="Nicole Badotti" title="Nicole Badotti | Self-Respect and Wellbeing"></a>
             </div>
 
             <div class="menu">
@@ -76,9 +92,9 @@
             </div>
 
             <div class="social-links">
-                <a href="https://www.instagram.com/nicolebadotti" target="_blank">
+                <a href="https://www.instagram.com/nicolebadotti" target="_blank" rel="noopener noreferrer">
                     <img src="/Images/instagram-icon.svg" alt="Instagram" title="@nicolebadotti"></a>
-                <a href="https://www.linkedin.com/in/nicolebadotti/" target="_blank">
+                <a href="https://www.linkedin.com/in/nicolebadotti/" target="_blank" rel="noopener noreferrer">
                     <img src="/Images/linkedin-icon.svg" alt="LinkedIn" title="/nicolebadotti"></a>
             </div>
 
@@ -86,10 +102,10 @@
                 <a href="#contact" class="cta-button" rel="noopener noreferrer">GET IN TOUCH</a>
             </div>
 
-            <div class="burger-menu" onclick="toggleMenu()" aria-label="Open menu" role="button">&#9776;</div>
+            <button class="burger-menu" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">&#9776;</button>
         </nav>
 
-        <div id="mobile-menu" class="mobile-menu">
+        <div id="mobile-menu" class="mobile-menu" hidden>
             <a href="./index.html" onclick="closeMenu()">Home</a>
             <a href="#about" onclick="closeMenu()">About</a>
             <a href="/services.html" onclick="closeMenu()">Services</a>
@@ -104,16 +120,17 @@
             </a>
 
             <div class="mobile-social">
-                <a href="https://www.instagram.com/nicolebadotti" target="_blank" rel="noopener">
+                <a href="https://www.instagram.com/nicolebadotti" target="_blank" rel="noopener noreferrer">
                     <img src="/Images/instagram-icon.svg" alt="Instagram">
                 </a>
-                <a href="https://www.linkedin.com/in/nicolebadotti/" target="_blank" rel="noopener">
+                <a href="https://www.linkedin.com/in/nicolebadotti/" target="_blank" rel="noopener noreferrer">
                     <img src="/Images/linkedin-icon.svg" alt="LinkedIn">
                 </a>
             </div>
         </div>
     </header>
 
+    <main id="main-content">
     <!-- Hero Section -->
     <section id="hero" class="hero">
         <div>
@@ -121,24 +138,19 @@
         </div>
 
         <div class="hero-text">
-            <h1>You go above and beyond for everyone. But yourself.</h1>
-            <h3>And somewhere along the way, you stopped recognising the person in the mirror.</h3>
-            <ul>
-                <li>You want more energy and to finally feel good in your body</li>
-                <li>You want to stop stress eating and start taking care of yourself properly</li>
-                <li>You want to stop caring so much about what everyone thinks of you</li>
-            </ul>
-            <p>If any of this sounds familiar, you are in the right place.</p>
-            <p>I help women create lasting change by cultivating a kinder, more respectful relationship with themselves.</p>
-            <a href="https://calendly.com/nicolebadotti/initial-consultation" class="cta-button" target="_blank">BOOK A FREE CALL</a>
+            <h1>Take better care of yourself, without putting more pressure on yourself.</h1>
+            <h3>I help women who feel tired and overwhelmed get their energy and confidence back.</h3>
+            <p>Hi, I'm Nicole, a Health and Wellness Coach. I believe taking care of yourself should feel empowering, not like another item on your endless to-do list.</p> 
+            <p>Together, we'll explore what matters to you, what you need, and how to make healthier choices that fit your everyday life.</p>
+            <a href="https://calendly.com/nicolebadotti/initial-consultation" class="cta-button" target="_blank" rel="noopener noreferrer">BOOK A FREE CALL</a>        
         </div>
     </section>
 
     <!-- Sections with Anchor links -->
     <section id="about">
         <div class="about-highlight">
-            <p class="phrase">Awareness <br class="mobile-break">is the <i>first step</i>.<br><b>Self-respect</b> <br class="mobile-break">is what transforms.</p>
-            <img src="Images/bee-icon.svg" alt="Bee icon" class="bee-icon">
+            <p class="phrase"><b>Awareness</b> <br class="mobile-break">helps you understand what needs to change. <br><b>Self-respect</b> <br class="mobile-break">helps you make yourself a priority.</p>
+            <img src="Images/bee-icon.svg" alt="" class="bee-icon" aria-hidden="true">
         </div>
         <div class="about-inner">
             <div class="about-content">
@@ -163,7 +175,7 @@
     <section id="self-respect-map">
         <div class="about-highlight">
             <p class="phrase">The way you treat yourself<br>sets the standard for <i>everything else.</i></p>
-            <img src="Images/bee-icon.svg" alt="Bee icon" class="bee-icon">
+            <img src="Images/bee-icon.svg" alt="" class="bee-icon" aria-hidden="true">
         </div>
         <div class="srm-content">
             <h3>Not sure if you are treating yourself with the respect you deserve?</h3>
@@ -206,56 +218,56 @@
 
         <div class="transformation">
             <p class="phrase">With the right support and structure,<br>progress stops feeling like a struggle and becomes second nature.</p>
-            <img src="Images/bee-icon.svg" alt="Bee icon" class="bee-icon">
+            <img src="Images/bee-icon.svg" alt="" class="bee-icon" aria-hidden="true">
         </div>
     </section>
 
     <section id="testimonials">
         <h2>Testimonials</h2>
 
-        <div class="testimonial-carousel">
+        <div class="testimonial-carousel" role="region" aria-roledescription="carousel" aria-label="Client testimonials">
             <button class="testimonial-arrow testimonial-arrow-prev" aria-label="Previous testimonial">
                 &#8592;
             </button>
 
             <div class="testimonial-viewport">
                 <div class="testimonial-track">
-                    <article class="testimonial-slide">
+                    <article class="testimonial-slide" role="group" aria-roledescription="slide">
                         <p class="testimonial-text">"Working with Nicole has forever changed my mindset around exercise, nutrition and body image. She guided me to question my approach, shifting me from punishment and restriction to kindness and optimism. I would recommend Nicole to anyone in a cycle of unhealthy body image and frustration."</p>
                         <p class="testimonial-author">H.T.M., Director and Coach, United Kingdom</p>
                     </article>
 
-                    <article class="testimonial-slide">
+                    <article class="testimonial-slide" role="group" aria-roledescription="slide">
                         <p class="testimonial-text">"It was a wonderful experience working with Nicole. Even the induction call was full of clarity laying down how this health coaching could help, what limitations there would be and how it will not be a 'one stop fix' but rather a support in my ongoing journey. And it delivered [...] The health coaching was very professional but at the same time with integrity, warmth and a human approach. I have never experienced such a holistic approach to coaching before and I personally loved Nicole's style which really helped me physically, mentally and emotionally."</p>
                         <p class="testimonial-author">M.S., Marketing Director, France</p>
                     </article>
 
-                    <article class="testimonial-slide">
+                    <article class="testimonial-slide" role="group" aria-roledescription="slide">
                         <p class="testimonial-text">"My coaching sessions with Nicole were amazing. It helped unlock for me the tools I needed to rework the action pathway towards my goals. It provided me with processes that I use naturally in many things I do now after the coaching has ended [...] It was also reassuring to discuss with someone freely about my struggles and break down my thoughts and question the roots of my mental blockages. Once identified, the blocages were much easier to overcome."</p>
                         <p class="testimonial-author">O.N.L., Entrepreneur, France</p>
                     </article>
 
-                    <article class="testimonial-slide">
+                    <article class="testimonial-slide" role="group" aria-roledescription="slide">
                         <p class="testimonial-text">"Nicole is a phenomenal Health and Wellness coach. I initially sought out coaching to lose weight. During our sessions, it completely changed direction into taking care of my physical, emotional and mental well-being. Nicole was great at working at my core beliefs and providing support and thoughtful check-ins. I would recommend Nicole, as she approaches wellness and health in a friendly, personable, positive and inspirational manner."</p>
                         <p class="testimonial-author">S.I., Showroom Manager and Student, Australia</p>
                     </article>
 
-                    <article class="testimonial-slide">
+                    <article class="testimonial-slide" role="group" aria-roledescription="slide">
                         <p class="testimonial-text">"I think that one of the most important health and wellness benefit I've experienced while on this program is awareness and accountability [...] Nicole's coaching has been truly a life changer for me. The support and tools she provides are extremely useful and empowering [...] Thank you very much for all your help and the passion you put in helping others. It has been a positive experience in my life and I'm hopeful that the changes I'm implementing at present will be sustainable."</p>
                         <p class="testimonial-author">J.A.L.R., Financial Consultant, France</p>
                     </article>
 
-                    <article class="testimonial-slide">
+                    <article class="testimonial-slide" role="group" aria-roledescription="slide">
                         <p class="testimonial-text">"Nicole, as a dedicated and skilled professional, noticed that I needed to improve [my health] and offered to be my mentor and coach, something I had never had before, and I accepted right away. As the weeks went by, the work she was doing only kept improving, with greater trust and openness to talk about my own inner world. With her help, I was able to gain certain insights about myself and reach some conclusions that had not been clear to me before."</p>
                         <p class="testimonial-author">N.A., Entrepreneur, Brazil</p>
                     </article>
 
-                    <article class="testimonial-slide">
+                    <article class="testimonial-slide" role="group" aria-roledescription="slide">
                         <p class="testimonial-text">"Nicole is a fantastic and empathetic coach. Her ability to truly listen and understand where I was coming from made a huge difference. She helped me work through some key barriers that were holding me back, especially around achieving a healthier work-life balance and gaining clarity on my business idea. I came away from our sessions feeling more confident, focused, and ready to take the next step. Highly recommend working with her!"</p>
                         <p class="testimonial-author">N.D.C., Operations Manager, United Kingdom</p>
                     </article>
 
-                    <article class="testimonial-slide">
+                    <article class="testimonial-slide" role="group" aria-roledescription="slide">
                         <p class="testimonial-text">"Nicole is a very professional, knowledgeable, approachable and friendly person. From the very first moment, I felt that she is fully committed and dedicated to what she does, and I am sure that her knowledge along with her caring nature will help many."</p>
                         <p class="testimonial-author">A.R., Client Services Manager, United Kingdom</p>
                     </article>
@@ -295,12 +307,12 @@
 
                         <button class="send-form" type="submit">
                             <span class="send-text">Send</span>
-                            <img src="/Images/send-button.svg" alt="Send" title="Send">
+                            <img src="/Images/send-button.svg" alt="" aria-hidden="true">
                         </button>
                     </form>
                 </div>
 
-                <img src="Images/bee-icon.svg" alt="Bee icon" class="bee-icon">
+                <img src="Images/bee-icon.svg" alt="" class="bee-icon" aria-hidden="true">
             </div>
 
             <div class="contact-right">
@@ -321,8 +333,10 @@
 
             <div class="nb-form">
                 <form action="https://app.kit.com/forms/9322503/subscriptions" method="post" id="nb-kit-form">
-                    <input type="text" name="fields[first_name]" placeholder="First name" autocomplete="given-name">
-                    <input type="email" name="email_address" placeholder="Email address" required autocomplete="email">
+                    <label class="visually-hidden" for="newsletter-first-name">First name</label>
+                    <input id="newsletter-first-name" type="text" name="fields[first_name]" placeholder="First name" autocomplete="given-name">
+                    <label class="visually-hidden" for="newsletter-email">Email address</label>
+                    <input id="newsletter-email" type="email" name="email_address" placeholder="Email address" required autocomplete="email">
                     <button type="submit">Subscribe</button>
                 </form>
                 <p class="nb-privacy">No spam. Unsubscribe at any time.</p>
@@ -331,14 +345,16 @@
         </div>
     </section>
 
+    </main>
+
     <!-- Footer -->
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="social-links">
-                <a href="https://www.instagram.com/nicolebadotti" target="_blank" rel="noopener">
+                <a href="https://www.instagram.com/nicolebadotti" target="_blank" rel="noopener noreferrer">
                     <img src="/Images/instagram-icon-white.svg" alt="Instagram" title="@nicolebadotti">
                 </a>
-                <a href="https://www.linkedin.com/in/nicolebadotti/" target="_blank" rel="noopener">
+                <a href="https://www.linkedin.com/in/nicolebadotti/" target="_blank" rel="noopener noreferrer">
                     <img src="/Images/linkedin-icon-white.svg" alt="LinkedIn" title="/nicolebadotti">
                 </a>
             </div>
@@ -350,10 +366,10 @@
                     <li><a href="/#contact">Contact</a></li>
                 </ul>
                 <ul class="footer-legal">
-                    <li><a href="./conditions.html#terms-of-use" target="_blank">Terms of Use</a></li>
-                    <li><a href="./conditions.html#disclaimer" target="_blank">Disclaimer</a></li>
-                    <li><a href="./conditions.html#cookie-policy" target="_blank">Cookie Policy</a></li>
-                    <li><a href="./conditions.html#privacy" target="_blank">Privacy</a></li>
+                    <li><a href="./conditions.html#terms-of-use" target="_blank" rel="noopener noreferrer">Terms of Use</a></li>
+                    <li><a href="./conditions.html#disclaimer" target="_blank" rel="noopener noreferrer">Disclaimer</a></li>
+                    <li><a href="./conditions.html#cookie-policy" target="_blank" rel="noopener noreferrer">Cookie Policy</a></li>
+                    <li><a href="./conditions.html#privacy" target="_blank" rel="noopener noreferrer">Privacy</a></li>
                 </ul>
             </nav>
             <p class="footer-copy">© 2026 Nicole Badotti. All rights reserved.</p>
@@ -361,25 +377,10 @@
         </div>
     </footer>
 
-    <!-- Cookie Popup -->
-    <script>
-        const savedConsent = localStorage.getItem("consentMode");
-        if (savedConsent) {
-            gtag("consent", "default", JSON.parse(savedConsent));
-        } else {
-            gtag("consent", "default", {
-                ad_storage: "denied",
-                analytics_storage: "denied",
-                personalization_storage: "denied",
-                functionality_storage: "denied",
-                security_storage: "granted"
-            });
-        }
-    </script>
-
-    <div id="cookie-banner" class="cookie-banner">
+    <!-- Cookie controls -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie preferences">
         <p>To ensure the best possible experience, this website uses essential cookies and, with your permission, analytics and other non-essential cookies. You can accept, decline or customise your preferences at any time.
-            <a id="learn-more" href="/conditions.html" target="_blank">Learn more</a>
+            <a id="learn-more" href="/conditions.html" target="_blank" rel="noopener noreferrer">Learn more</a>
         </p>
         <div class="buttons">
             <button id="accept-all">Accept</button>
@@ -388,12 +389,13 @@
         </div>
     </div>
 
-    <div id="preference-modal" style="display: none;">
-        <h2>Privacy Preferences</h2>
+    <div id="preference-modal" role="dialog" aria-modal="true" aria-labelledby="preference-title" aria-hidden="true" hidden>
+        <button class="preference-modal-close" type="button" aria-label="Close preferences">&times;</button>
+        <h2 id="preference-title">Privacy Preferences</h2>
         <ul>
             <li>
-                <label for="required">Essential Cookies</label>
-                <input type="checkbox" checked disabled id="stricly-necessary">
+                <label for="strictly-necessary">Essential Cookies</label>
+                <input type="checkbox" checked disabled id="strictly-necessary">
             </li>
             <li>
                 <label for="performance">Performance Cookies</label>
@@ -408,7 +410,7 @@
                 <input type="checkbox" id="targeting">
             </li>
         </ul>
-        <a href="./conditions.html#cookie-policy" target="_blank">Learn more</a>
+        <a href="./conditions.html#cookie-policy" target="_blank" rel="noopener noreferrer">Learn more</a>
         <div class="buttons-modal">
             <button id="save-preferences">Save Preferences</button>
             <button id="preference-accept-all">Accept All</button>
@@ -416,7 +418,7 @@
     </div>
 
     <!-- JavaScript external file -->
-    <script src="./script.js"></script>
+    <script src="./script.js" defer></script>
 </body>
 
 </html>
