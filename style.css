@@ -1003,6 +1003,18 @@ PROGRAMMES
     text-align: left;
 }
 
+#right-for-you h4 {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+#right-for-you .price {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
 .right-inner {
     max-width: 900px;
     width: 100%;
@@ -1146,70 +1158,6 @@ PROGRAMMES
     margin-top: 20px;
     align-self: center;
 }
-
-/* =========================
-ESPAÇO CONSCIENTE
-========================= */
-
-#espaco-consciente {
-    width: 90%;
-    max-width: none;
-}
-
-.espaco-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0px;
-    align-items: center;
-    max-width: var(--container);
-    margin: 0 auto;
-}
-
-.espaco-text {
-    text-align: justify;
-}
-
-.espaco-image img {
-    width: 85%;
-}
-
-#espaco-consciente p {
-    margin: 10px 0px;
-}
-
-.espaco-text h2 {
-    margin-top: 30px;
-}
-
-.ec-highlight {
-    background: #fff5ee;
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    padding: 56px 0;
-    text-align: center;
-}
-
-.ec-highlight .phrase {
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 0 28px;
-    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-    font-size: 32px;
-    line-height: 1.3;
-    text-align: center;
-    color: var(--accent);
-}
-
-.ec-highlight .bee-icon {
-    margin: 30px auto 0;
-}
-
-.espaco-text ul {
-    list-style: disc;
-    padding-left: 1.2em;
-    margin: 8px 0 16px;
-}
-
 
 /* =========================
 CONTACT
