@@ -46,7 +46,7 @@ body.beyond-page > section + section {
 }
 
 body.beyond-page > section + section:not(.nb-newsletter)::before {
-    content: "";
+    content: none;
     position: absolute;
     top: 0;
     left: 50%;
