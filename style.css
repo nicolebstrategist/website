@@ -786,10 +786,7 @@ PROGRAMMES
 ========================= */
 
 .subtitle{
-    color: #F26A2E;
-    font-weight: 500;
-    margin: 15px 0px 15px;
-    text-align: center;
+    margin: 20px 0px 20px;
 }
 
 #the-foundation{
@@ -995,7 +992,6 @@ PROGRAMMES
 }
 
 #introduction h2,
-#journey h2,
 #call h2{
     margin-bottom: 20px;
 }
@@ -2980,7 +2976,7 @@ body.beyond-page > #respect-method-page .subtitle {
 }
 
 body.beyond-page > #respect-method-page .respect-method-inner {
-    align-items: start;
+    align-items: center;
     column-gap: 80px;
 }
 
