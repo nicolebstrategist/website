@@ -884,7 +884,7 @@ PROGRAMMES
 }
 
 #respect-method-page p, #introduction p, #foundation p{
-    margin: 10px 0px;
+    margin: 14px 0px;
 }
 
 #respect-method-page ul{
@@ -1142,7 +1142,7 @@ PROGRAMMES
 }
 
 #call .contact-image {
-    width: 65%;
+    width: 60%;
     max-width: 560px;
 }
 
@@ -2406,10 +2406,11 @@ RESPONSIVE
     }
 
     .burger-menu {
-        grid-column: 4;
+        grid-column: 3;
         display: flex;
-        height: 44px;
+        height: 30px;
         margin: 0;
+        padding: 0;
     }
 
     .nav-cta,
