@@ -1469,6 +1469,57 @@ body.beyond-page > #other-programmes {
 }
 
 /* =========================
+COLLABORATION — section-specific styling only
+========================= */
+body.beyond-page > #collaboration {
+    width: min(100%, 956px);
+    max-width: 956px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 40px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+}
+
+#collaboration > div {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+#collaboration h2 {
+    margin: 0 0 16px;
+    text-align: center;
+}
+
+#collaboration p {
+    margin: 0 0 12px;
+    text-align: justify;
+}
+
+#collaboration p:last-child {
+    margin-bottom: 0;
+}
+
+#collaboration a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#collaboration a:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+    body.beyond-page > #collaboration {
+        padding: 40px 28px;
+    }
+}
+
+/* =========================
 NEWSLETTER BANNER
 ========================= */
 .nb-newsletter,
