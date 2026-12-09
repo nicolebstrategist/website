@@ -1870,7 +1870,7 @@ FOOTER
 .site-footer {
     color: #fff;
     margin: 0;
-    padding: 0 28px 14px;
+    padding: 0 28px;
 }
 
 .site-footer::before {
@@ -2804,7 +2804,7 @@ RESPONSIVE
     }
 
     .nb-newsletter {
-        padding: 1.75rem 20px;
+        padding: 28px 20px;
     }
 
     .nb-inner {
