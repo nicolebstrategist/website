@@ -1409,6 +1409,66 @@ RESPECT METHOD TESTIMONIALS
 }
 
 /* =========================
+OTHER PROGRAMMES — section-specific styling only
+========================= */
+body.beyond-page > #other-programmes {
+    width: min(100%, 956px);
+    max-width: 956px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 40px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 24px;
+}
+
+/* Keep the same readable text alignment used across the programme page. */
+#other-programmes > div {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+#other-programmes h2 {
+    margin: 0 0 16px;
+    text-align: center;
+}
+
+#other-programmes h3 {
+    margin: 0 0 8px;
+    text-align: left;
+}
+
+#other-programmes h4 {
+    margin: 0 0 12px;
+    text-align: left;
+}
+
+#other-programmes p {
+    margin: 0 0 12px;
+    text-align: justify;
+}
+
+#other-programmes ul {
+    margin: 8px 0 0;
+    padding-left: 1.2em;
+    list-style: disc;
+}
+
+#other-programmes li {
+    margin: 0 0 8px;
+    padding-left: 4px;
+    line-height: 1.55;
+    text-align: left;
+}
+
+#other-programmes li::marker {
+    color: var(--accent);
+}
+
+/* =========================
 NEWSLETTER BANNER
 ========================= */
 .nb-newsletter,
@@ -2324,6 +2384,10 @@ RESPONSIVE
     body.beyond-page > section + section:not(.nb-newsletter)::before {
     width: 200px;
 }
+
+    #change-heading {
+        text-align: center;
+    }
 
     header {
         padding: 12px 0 0;
