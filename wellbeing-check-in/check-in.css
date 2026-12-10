@@ -41,11 +41,6 @@ body.check-in-page {
     outline-offset: 3px;
 }
 
-.check-in-page button:hover,
-.check-in-page a.cta-button:hover {
-    transform: none;
-}
-
 #checkin-announcement.visually-hidden {
     position: absolute !important;
     width: 1px;
@@ -458,4 +453,19 @@ body.check-in-page {
 
 @media (prefers-reduced-motion: reduce) {
     .checkin-choice { transition: none; }
+}
+
+@media (min-width: 981px) {
+    .checkin-header,
+    .checkin-footer {
+        width: min(var(--container), calc(100% - 2 * var(--desktop-gutter)));
+    }
+
+    .checkin-app {
+        width: min(calc(var(--desktop-reading-width) + 108px), calc(100% - 2 * var(--desktop-gutter)));
+    }
+
+    .checkin-results h2 {
+        font-size: var(--desktop-heading-size);
+    }
 }

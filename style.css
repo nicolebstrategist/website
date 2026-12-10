@@ -60,6 +60,9 @@ TOKENS
     --muted: #4d291a;
     --pill: 999px;
     --radius: 26px;
+    --portrait-width: 440px;
+    --tall-portrait-width: 350px;
+    --square-photo-width: 420px;
     --shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
 }
 
@@ -143,13 +146,12 @@ BUTTONS
     letter-spacing: 0.3px;
     cursor: pointer;
     white-space: nowrap;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition: opacity 0.2s ease;
 }
 
 .cta-button:hover {
     opacity: 0.92;
     text-decoration: underline;
-    transform: translateY(-2px);
 }
 
 a.cta-button {
@@ -193,7 +195,7 @@ header {
 
 .logo img {
     width: 250px;
-    height: 61.95px;
+    height: auto;
 }
 
 .menu {
@@ -343,11 +345,23 @@ HERO
     color: var(--accent);
 }
 
-.hero-image {
-    width: 80%;
-    box-shadow: none;
-    margin: 0 auto;
-    border-radius: 26px;
+.hero-image,
+.about-photo,
+.contact-image,
+.programme-hero-image img {
+    width: 100%;
+    max-width: var(--portrait-width);
+    height: auto;
+    margin-inline: auto;
+    border-radius: var(--radius);
+}
+
+#contact .contact-image {
+    max-width: var(--tall-portrait-width);
+}
+
+.programme-hero-image img {
+    max-width: var(--square-photo-width);
 }
 
 .hero-text {
@@ -403,14 +417,14 @@ HERO BADGES
 .hero-badges {
     display: flex;
     align-items: center;
-    gap: 40px;
+    gap: clamp(16px, 2.5vw, 32px);
     margin: 24px 0 24px 0;
     justify-content: center;
 }
 
 .hero-badges img {
-    height: 120px;
-    width: auto;
+    width: clamp(92px, 13vw, 120px);
+    height: auto;
 }
 
 /* =========================
@@ -600,15 +614,6 @@ ABOUT
     text-align: left;
 }
 
-.about-photo {
-    width: 100%;
-    max-width: 450px;
-    object-fit: cover;
-    display: block;
-    margin: 0 auto;
-    border-radius: 26px;
-}
-
 .about-box h3 {
     font-size: 26px;
     text-align: center;
@@ -718,12 +723,11 @@ TESTIMONIALS
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    transition: opacity 0.2s ease;
     align-self: center;
 }
 
 .testimonial-arrow:hover {
-    transform: scale(1.04);
     opacity: 0.92;
 }
 
@@ -745,13 +749,6 @@ PROGRAMMES
     gap: 10px;
     align-items: center;
     margin-top: 20px;
-}
-
-.programme-hero-image img {
-    width: 67%;
-    display: block;
-    margin: 0 auto;
-    border-radius: 26px;
 }
 
 #beyond-your-skin h2,
@@ -922,12 +919,6 @@ PROGRAMMES
     justify-content: center;
 }
 
-.contact-image {
-    width: 100%;
-    max-width: 520px;
-    border-radius: 26px;
-}
-
 .contact-right {
     display: flex;
     flex-direction: column;
@@ -970,11 +961,6 @@ PROGRAMMES
 
 #call .contact-right {
     order: 1;
-}
-
-#call .contact-image {
-    width: 60%;
-    max-width: 560px;
 }
 
 .contact-right .cta-button {
@@ -1058,11 +1044,6 @@ body.programmes #contact .contact-right {
 
 #contact .bee-icon {
     margin-top: 0;
-}
-
-#contact .contact-image {
-    width: 60%;
-    max-width: 450px;
 }
 
 /* =========================
@@ -2049,13 +2030,7 @@ RESPONSIVE
     }
 
     .hero-badges {
-        justify-content: center;
-        gap: 10px;
-        margin: 50px 0 10px 0;
-    }
-
-    .hero-badges img {
-        height: 100px;
+        margin-block: 16px 10px;
     }
 
     .about-highlight {
@@ -2199,11 +2174,6 @@ RESPONSIVE
     #contact .bee-icon {
         margin-left: auto;
         margin-right: auto;
-    }
-
-    #contact .contact-image {
-        max-width: 340px;
-        width: 80%;
     }
 
     #coaching-approach h2,
@@ -2480,24 +2450,9 @@ body.beyond-page > :where(main) > #beyond-your-skin .programme-hero-text {
     text-align: left;
 }
 
-body.beyond-page > :where(main) > #beyond-your-skin .programme-hero-image img {
-    margin-left: 0;
-    margin-right: auto;
-}
-
-body.beyond-page .programme-hero-image img,
-body.beyond-page .contact-image {
-    border-radius: 26px;
-}
-
 @media (max-width: 768px) {
     body.beyond-page > :where(main) > #beyond-your-skin .programme-hero-text {
         max-width: 100%;
-        margin-inline: auto;
-    }
-
-    body.beyond-page > :where(main) > #beyond-your-skin .programme-hero-image img {
-        width: 100%;
         margin-inline: auto;
     }
 }
@@ -2575,6 +2530,9 @@ body.beyond-page > :where(main) > #call {
         --mobile-section-space: clamp(34px, 7vw, 52px);
         --mobile-title-size: clamp(30px, 7vw, 40px);
         --mobile-heading-size: clamp(26px, 5.5vw, 34px);
+        --portrait-width: 340px;
+        --tall-portrait-width: 290px;
+        --square-photo-width: 360px;
     }
 
     body {
@@ -2684,12 +2642,6 @@ body.beyond-page > :where(main) > #call {
         gap: 24px;
     }
 
-    #contact .contact-image,
-    body.beyond-page > :where(main) > #call .contact-image {
-        width: 100%;
-        max-width: 450px;
-    }
-
     .testimonial-carousel {
         width: 100%;
         grid-template-columns: 1fr 44px 44px 1fr;
@@ -2730,10 +2682,6 @@ body.beyond-page > :where(main) > #call {
 
     body.beyond-page > :where(main) > #beyond-your-skin {
         padding-top: 12px;
-    }
-
-    body.beyond-page > :where(main) > #beyond-your-skin .programme-hero-image img {
-        max-width: 450px;
     }
 
     .journey-box {
@@ -2801,5 +2749,238 @@ body.beyond-page > :where(main) > #call {
 
     .footer-inner {
         padding-inline: var(--mobile-gutter);
+    }
+}
+
+/* Shared desktop layout */
+@media (min-width: 981px) {
+    :root {
+        --container: 1200px;
+        --desktop-gutter: clamp(32px, 4vw, 56px);
+        --desktop-section-space: clamp(48px, 5vw, 72px);
+        --desktop-reading-width: 760px;
+        --desktop-title-size: clamp(42px, 3.2vw, 48px);
+        --desktop-heading-size: clamp(34px, 2.7vw, 40px);
+    }
+
+    .beyond-page main {
+        --container: 1280px;
+        --desktop-reading-width: 900px;
+    }
+
+    body {
+        line-height: 1.65;
+    }
+
+    main {
+        overflow-wrap: anywhere;
+    }
+
+    section {
+        scroll-margin-top: 110px;
+    }
+
+    h1,
+    .hero-text h1,
+    body.legal .legal-hero h1 {
+        font-size: var(--desktop-title-size);
+        line-height: 1.15;
+    }
+
+    h2,
+    .why-eyebrow,
+    #contact h2,
+    body.legal .legal-section h2 {
+        font-size: var(--desktop-heading-size);
+        line-height: 1.2;
+    }
+
+    main p,
+    #coaching-approach p,
+    #other-coaching-options p,
+    #collaboration p,
+    .why-card p,
+    .dimensions-intro,
+    #contact .contact-form p {
+        text-align: left;
+    }
+
+    .navbar {
+        width: min(var(--container), calc(100% - 2 * var(--desktop-gutter)));
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+        gap: clamp(12px, 1.5vw, 22px);
+        padding-inline: 0;
+    }
+
+    .logo img {
+        width: clamp(175px, 19vw, 250px);
+        height: auto;
+    }
+
+    .menu {
+        gap: clamp(12px, 1.4vw, 20px);
+    }
+
+    #home,
+    #about,
+    #contact,
+    .problem-section,
+    .change-section,
+    .dimensions-section,
+    .why-section,
+    #testimonials,
+    body.beyond-page > :where(main) > section:not(.nb-newsletter) {
+        width: min(var(--container), calc(100% - 2 * var(--desktop-gutter)));
+        max-width: var(--container);
+        min-height: 0;
+        margin-inline: auto;
+        padding: var(--desktop-section-space) 0;
+    }
+
+    #home,
+    body.beyond-page > :where(main) > #beyond-your-skin {
+        padding-top: clamp(24px, 3vw, 48px);
+    }
+
+    #home,
+    #about .about-inner,
+    #contact .contact-inner,
+    .call-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(32px, 4vw, 64px);
+        min-height: 0;
+    }
+
+    .hero-text .cta-button {
+        margin-bottom: 0;
+    }
+
+    #about .about-content {
+        min-height: 0;
+        padding: 0;
+        justify-content: flex-start;
+    }
+
+    #about .about-content .hero-badges {
+        margin-block: 10px 0;
+    }
+
+    #contact .contact-left {
+        align-items: stretch;
+        gap: 24px;
+    }
+
+    .contact-form,
+    .change-section .about-content {
+        padding: 0;
+    }
+
+    .problem-inner,
+    .change-section .about-content,
+    .dimensions-intro,
+    .why-grid,
+    .testimonial-text,
+    body.beyond-page > :where(main) > :is(#coaching-approach, #coaching-focus-areas, #programme-journey, #investment-and-inclusions, #programme-fit, #programme-testimonials, #other-coaching-options, #collaboration) {
+        max-width: var(--desktop-reading-width);
+    }
+
+    .why-card {
+        padding-inline: 0;
+    }
+
+    .why-card h3 {
+        text-align: left;
+    }
+
+    #testimonials h2 {
+        margin: 0 auto 28px;
+        text-align: center;
+    }
+
+    #testimonials .bee-icon {
+        margin-top: 24px;
+    }
+
+    body.beyond-page > :where(main) > #beyond-your-skin .programme-hero-text {
+        max-width: none;
+        margin: 0;
+    }
+
+    body.beyond-page > :where(main) > #beyond-your-skin .programme-hero-inner {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: stretch;
+        gap: clamp(20px, 2vw, 32px);
+        max-width: 1120px;
+        margin-inline: auto;
+    }
+
+    #beyond-your-skin .programme-hero-text p:first-child {
+        margin-top: 0;
+    }
+
+    #beyond-your-skin .programme-hero-text p:last-child {
+        margin-bottom: 0;
+    }
+
+    .programme-hero-image {
+        position: relative;
+    }
+
+    .programme-hero-image img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    #programme-testimonials blockquote:last-child,
+    #investment-and-inclusions .included:last-child {
+        margin-bottom: 0;
+    }
+
+    body.legal .legal-page {
+        width: min(var(--desktop-reading-width), calc(100% - 2 * var(--desktop-gutter)));
+        padding: 0 0 var(--desktop-section-space);
+    }
+
+    body.legal .legal-hero,
+    body.legal .legal-section {
+        min-height: 0;
+        padding: var(--desktop-section-space) 0 0;
+    }
+
+    body.legal .legal-hero h1,
+    body.legal .legal-section h2 {
+        margin: 0 0 20px;
+    }
+
+    body.legal .legal-section + .legal-section {
+        margin-top: var(--desktop-section-space);
+        border-top: 1px solid rgba(77, 41, 26, .18);
+    }
+
+    body.legal .legal-section li {
+        font-size: 16px;
+        line-height: inherit;
+    }
+
+    .nb-newsletter {
+        padding: 30px var(--desktop-gutter);
+    }
+
+    .nb-form input[type="text"],
+    .nb-form input[type="email"] {
+        font-size: 16px;
+    }
+
+    .nb-form input,
+    .nb-form button {
+        min-height: 44px;
+    }
+
+    .site-footer {
+        padding-inline: var(--desktop-gutter);
     }
 }
