@@ -429,27 +429,29 @@ body.check-in-page {
     text-underline-offset: 2px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .checkin-header,
     .checkin-app,
     .checkin-footer {
-        width: calc(100% - 28px);
+        width: calc(100% - 2 * var(--mobile-gutter));
     }
 
+    .checkin-card h1 { font-size: var(--mobile-title-size); }
+    .checkin-results h2 { font-size: var(--mobile-heading-size); }
+}
+
+@media (max-width: 600px) {
     .checkin-header { padding: 14px 0; }
     .checkin-brand img { width: min(175px, 48vw); }
     .checkin-home-link { font-size: 14px; }
     .checkin-app { margin-top: 18px; }
     .checkin-card { padding: 22px 18px; border-radius: 18px; }
     .checkin-progress { margin-bottom: 26px; }
-    .checkin-card h1,
-    .checkin-results h1 { font-size: 34px; }
     .checkin-prompt { font-size: 16px; }
     .checkin-answers,
     .priority-options,
     .followup-options { grid-template-columns: 1fr; }
     .checkin-choice { min-height: 52px; }
-    .checkin-results h2 { font-size: 24px; }
     .checkin-summary li { align-items: flex-start; }
     .checkin-actions { margin-top: 22px; }
 }

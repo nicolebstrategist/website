@@ -2410,10 +2410,6 @@ img { max-width: 100%; }
 .cookie-banner button, #save-preferences, #preference-accept-all { min-height: 44px; }
 
 @media (max-width: 700px) {
-    .why-section { padding: 52px 18px; }
-    .why-eyebrow { font-size: 34px; }
-    .why-card { padding: 20px 8px; }
-    .dimensions-section { padding: 52px 18px; }
     .dimensions-grid { grid-template-columns: 1fr; gap: 14px; }
     .dimension-card { padding: 18px; }
     .dimensions-intro { margin-bottom: 26px; }
@@ -2424,9 +2420,6 @@ img { max-width: 100%; }
     .cookie-banner button { width: auto; white-space: normal; }
     #preference-modal { padding: 44px 20px 20px; }
     #preference-modal h2 { font-size: 26px; }
-    .testimonial-carousel { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 4px; }
-    .testimonial-viewport { min-width: 0; }
-    p { text-align: center; }
 }
 
 @media (min-width: 701px) and (max-width: 980px) {
@@ -2437,8 +2430,6 @@ img { max-width: 100%; }
 
 @media (max-width: 380px) {
     .logo img { width: min(170px, 52vw); }
-    .testimonial-carousel { grid-template-columns: 36px minmax(0, 1fr) 36px; }
-    .testimonial-arrow { width: 36px; height: 36px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2573,24 +2564,242 @@ body.beyond-page > :where(main) > #call {
     padding-bottom: 40px;
 }
 
+/* Shared layout for phones and small tablets */
 @media (max-width: 768px) {
+    .desktop-break {
+        display: none;
+    }
+
+    :root {
+        --mobile-gutter: clamp(16px, 5vw, 28px);
+        --mobile-section-space: clamp(34px, 7vw, 52px);
+        --mobile-title-size: clamp(30px, 7vw, 40px);
+        --mobile-heading-size: clamp(26px, 5.5vw, 34px);
+    }
+
+    body {
+        padding-top: 76px;
+        line-height: 1.65;
+    }
+
+    main {
+        overflow-wrap: anywhere;
+    }
+
+    section {
+        scroll-margin-top: 80px;
+    }
+
+    h1,
+    .hero-text h1,
+    body.legal .legal-hero h1 {
+        font-size: var(--mobile-title-size);
+        line-height: 1.15;
+    }
+
+    h2,
+    .why-eyebrow,
+    #contact h2,
+    body.legal .legal-section h2 {
+        font-size: var(--mobile-heading-size);
+        line-height: 1.2;
+    }
+
+    h3,
+    .hero-text h3 {
+        font-size: clamp(20px, 4vw, 24px);
+        line-height: 1.35;
+    }
+
+    main p,
+    #coaching-approach p,
+    #other-coaching-options p,
+    #collaboration p,
+    .why-card p,
+    .dimensions-intro {
+        text-align: left;
+    }
+
+    .navbar {
+        padding-inline: var(--mobile-gutter);
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .burger-menu {
+        grid-column: 2;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        line-height: 1;
+    }
+
+    #mobile-menu {
+        width: calc(100% - 2 * var(--mobile-gutter));
+        max-height: calc(100dvh - 76px);
+        overflow-y: auto;
+    }
+
+    #home,
+    .problem-section,
+    .change-section .about-content,
+    .dimensions-section,
+    #about .about-inner,
+    .why-section,
+    #testimonials,
+    #contact,
     body.beyond-page > :where(main) > section:not(.nb-newsletter) {
-        padding: 40px 28px;
+        padding: var(--mobile-section-space) var(--mobile-gutter);
     }
 
-    body.beyond-page > :where(main) > section[id]:not(.nb-newsletter) {
-        padding-left: 28px;
-        padding-right: 28px;
+    #home {
+        padding-top: 12px;
     }
 
+    #about,
+    #contact,
+    #testimonials,
+    body.legal section {
+        min-height: 0;
+    }
+
+    #about .about-inner {
+        gap: 24px;
+    }
+
+    #about .about-content,
+    .contact-form {
+        padding: 0;
+    }
+
+    #contact .contact-inner,
+    .call-inner {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    #contact .contact-left {
+        gap: 24px;
+    }
+
+    #contact .contact-image,
     body.beyond-page > :where(main) > #call .contact-image {
         width: 100%;
+        max-width: 450px;
     }
-}
 
-@media (max-width: 768px) {
+    .testimonial-carousel {
+        width: 100%;
+        grid-template-columns: 1fr 44px 44px 1fr;
+        gap: 12px;
+    }
+
+    .testimonial-viewport {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        min-width: 0;
+    }
+
+    .testimonial-slide {
+        padding: 0;
+    }
+
+    .testimonial-text {
+        text-align: left;
+    }
+
+    .testimonial-arrow {
+        width: 44px;
+        height: 44px;
+        grid-row: 2;
+    }
+
+    .testimonial-arrow-prev {
+        grid-column: 2;
+    }
+
+    .testimonial-arrow-next {
+        grid-column: 3;
+    }
+
+    #testimonials h2 {
+        margin-bottom: 24px;
+    }
+
+    body.beyond-page > :where(main) > #beyond-your-skin {
+        padding-top: 12px;
+    }
+
+    body.beyond-page > :where(main) > #beyond-your-skin .programme-hero-image img {
+        max-width: 450px;
+    }
+
+    .journey-box {
+        padding: 20px;
+    }
+
+    #call .cta-button {
+        width: fit-content;
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+
+    #programme-testimonials blockquote:last-child,
+    #investment-and-inclusions .included:last-child {
+        margin-bottom: 0;
+    }
+
+    body.legal .legal-page {
+        padding: 0 var(--mobile-gutter) var(--mobile-section-space);
+    }
+
+    body.legal .legal-hero,
+    body.legal .legal-section {
+        padding: var(--mobile-section-space) 0 0;
+    }
+
+    body.legal .legal-hero h1,
+    body.legal .legal-section h2 {
+        margin: 0 0 18px;
+    }
+
+    body.legal .legal-intro {
+        text-align: left;
+    }
+
+    body.legal .legal-toc {
+        margin-inline: 0;
+        justify-content: flex-start;
+    }
+
+    body.legal .legal-section li {
+        font-size: 16px;
+        line-height: inherit;
+    }
+
+    .nb-newsletter {
+        padding: var(--mobile-section-space) var(--mobile-gutter);
+    }
+
     .nb-newsletter .nb-text,
     .nb-newsletter .nb-form > p {
         text-align: center;
+    }
+
+    .nb-form input[type="text"],
+    .nb-form input[type="email"] {
+        font-size: 16px;
+    }
+
+    .nb-form input,
+    .nb-form button {
+        min-height: 44px;
+    }
+
+    .footer-inner {
+        padding-inline: var(--mobile-gutter);
     }
 }
