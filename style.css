@@ -2631,7 +2631,6 @@ body.beyond-page > :where(main) > #call {
         padding: 0;
     }
 
-    #contact .contact-inner,
     .call-inner {
         width: 100%;
         grid-template-columns: minmax(0, 1fr);
@@ -2843,12 +2842,29 @@ body.beyond-page > :where(main) > #call {
     }
 
     #home,
-    #about .about-inner,
     #contact .contact-inner,
     .call-inner {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: clamp(32px, 4vw, 64px);
         min-height: 0;
+    }
+
+    #about .about-inner,
+    #contact .contact-inner {
+        --column-gap: clamp(28px, 3vw, 44px);
+        width: 100%;
+        max-width: 1080px;
+        min-height: 0;
+        gap: var(--column-gap);
+    }
+
+    #about .about-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, min(42%, var(--portrait-width)));
+    }
+
+    #contact .contact-inner {
+        max-width: calc(640px + var(--tall-portrait-width) + var(--column-gap));
+        grid-template-columns: minmax(0, 1fr) minmax(0, min(42%, var(--tall-portrait-width)));
     }
 
     .hero-text .cta-button {
