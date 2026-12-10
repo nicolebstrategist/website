@@ -490,6 +490,10 @@ ABOUT
     padding: 0;
 }
 
+#change-heading {
+    text-align: center;
+}
+
 .change-section .about-content {
     width: 100%;
     max-width: 976px;
@@ -1954,10 +1958,6 @@ RESPONSIVE
         font-size: 16px;
     }
 
-    #change-heading {
-        text-align: center;
-    }
-
     header {
         padding: 12px 0 0;
     }
@@ -2892,7 +2892,10 @@ body.beyond-page > :where(main) > #call {
     }
 
     .problem-inner,
-    .change-section .about-content,
+    .change-section .about-content {
+        max-width: 920px;
+    }
+
     .dimensions-intro,
     .why-grid,
     .testimonial-text,
