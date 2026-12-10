@@ -1236,12 +1236,12 @@ body.beyond-page > :where(main) > #other-coaching-options {
 
 #other-coaching-options h3 {
     margin: 0 0 8px;
-    text-align: left;
+    text-align: center;
 }
 
 #other-coaching-options h4 {
     margin: 0 0 12px;
-    text-align: left;
+    text-align: center;
 }
 
 #other-coaching-options p {
@@ -1249,17 +1249,28 @@ body.beyond-page > :where(main) > #other-coaching-options {
     text-align: justify;
 }
 
+#other-coaching-options > div:first-child > p {
+    max-width: 600px;
+    margin-inline: auto;
+}
+
+#other-coaching-options .coaching-option p {
+    text-align: center;
+}
+
 #other-coaching-options ul {
-    margin: 8px 0 0;
-    padding-left: 1.2em;
-    list-style: disc;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 8px auto 0;
+    padding-inline-start: 1.2em;
+    list-style: disc outside;
 }
 
 #other-coaching-options li {
     margin: 0 0 8px;
-    padding-left: 4px;
     line-height: 1.55;
-    text-align: left;
+    text-align: justify;
 }
 
 #other-coaching-options li::marker {
@@ -2603,6 +2614,13 @@ body.beyond-page > :where(main) > #call {
         text-align: left;
     }
 
+    body.beyond-page :is(#beyond-your-skin, #coaching-approach, #collaboration, #call) p {
+        max-width: 850px;
+        margin-inline: auto;
+        text-align: justify;
+        text-align-last: center;
+    }
+
     .navbar {
         padding-inline: var(--mobile-gutter);
         grid-template-columns: minmax(0, 1fr) auto;
@@ -2928,8 +2946,44 @@ body.beyond-page > :where(main) > #call {
     .dimensions-intro,
     .why-grid,
     .testimonial-text,
-    body.beyond-page > :where(main) > :is(#coaching-approach, #coaching-focus-areas, #programme-journey, #investment-and-inclusions, #programme-fit, #programme-testimonials, #other-coaching-options, #collaboration) {
+    body.beyond-page > :where(main) > :is(#coaching-approach, #coaching-focus-areas, #programme-journey, #investment-and-inclusions, #programme-fit, #programme-testimonials, #collaboration) {
         max-width: var(--desktop-reading-width);
+    }
+
+    body.beyond-page > :where(main) > #other-coaching-options {
+        width: min(100%, 1020px);
+        max-width: 1020px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 0 40px;
+    }
+
+    #other-coaching-options > div:first-child {
+        grid-column: 1 / -1;
+        max-width: var(--desktop-reading-width);
+        margin-bottom: 24px;
+    }
+
+    #other-coaching-options > .coaching-option {
+        display: grid;
+        grid-row: span 5;
+        grid-template-rows: subgrid;
+        align-items: start;
+    }
+
+    #other-coaching-options > .coaching-option + .coaching-option {
+        position: relative;
+    }
+
+    #other-coaching-options > .coaching-option + .coaching-option::before {
+        content: "";
+        position: absolute;
+        inset-block: 8px;
+        inset-inline-start: -20px;
+        width: 1px;
+        background-color: var(--accent);
+        opacity: 0.4;
     }
 
     .why-card {
