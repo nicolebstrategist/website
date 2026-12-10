@@ -838,10 +838,14 @@ PROGRAMMES
     margin-bottom: 20px;
 }
 
-.programme-details-inner {
+.programme-details-inner,
+.fit-inner {
     max-width: 900px;
     width: 100%;
     margin: 0 auto;
+}
+
+.programme-details-inner {
     text-align: left;
 }
 
@@ -864,32 +868,34 @@ PROGRAMMES
     background: #fffaf4;
 }
 
-.fit-inner {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-}
-
 .fit-inner h2 {
     margin-bottom: 20px;
     text-align: center;
 }
 
-.fit-inner p {
-    margin-bottom: 16px;
+#programme-fit .fit-inner p {
+    margin: 0 auto 16px;
     text-align: left;
 }
 
 .fit-inner ul {
     list-style: disc;
-    margin: 0;
-    padding-left: 1.2em;
+    margin: 0 auto;
+    padding-inline-start: 1.2em;
 }
 
 .fit-inner li {
     padding-left: 4px;
     line-height: 1.55;
     text-align: left;
+}
+
+.fit-inner li + li {
+    margin-top: 12px;
+}
+
+.fit-inner li::marker {
+    color: var(--accent);
 }
 
 #investment-and-inclusions {
