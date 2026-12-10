@@ -1,5 +1,8 @@
 body.check-in-page {
+    display: flex;
+    flex-direction: column;
     min-height: 100vh;
+    min-height: 100dvh;
     padding: 0;
     background: #fbf3e6;
 }
@@ -56,9 +59,9 @@ body.check-in-page {
 }
 
 .checkin-app {
+    flex: 1 0 auto;
     width: min(900px, calc(100% - 40px));
-    min-height: min(690px, calc(100vh - 170px));
-    margin: 30px auto 48px;
+    margin: 30px auto 12px;
 }
 
 .checkin-loading,
@@ -69,6 +72,7 @@ body.check-in-page {
 
 .checkin-card {
     padding: clamp(24px, 5vw, 54px);
+    padding-block: clamp(24px, 4dvh, 54px);
     border: 1px solid rgba(77, 41, 26, .12);
     border-radius: 24px;
     background: #fffaf4;
@@ -400,7 +404,7 @@ body.check-in-page {
     gap: 10px;
     width: min(1120px, calc(100% - 40px));
     margin: 0 auto;
-    padding: 0 0 24px;
+    padding: 0 0 66px;
     color: var(--muted);
     font-size: 13px;
     text-align: center;
@@ -435,7 +439,7 @@ body.check-in-page {
     .checkin-header { padding: 14px 0; }
     .checkin-brand img { width: min(175px, 48vw); }
     .checkin-home-link { font-size: 14px; }
-    .checkin-app { min-height: 0; margin: 18px auto 32px; }
+    .checkin-app { margin-top: 18px; }
     .checkin-card { padding: 22px 18px; border-radius: 18px; }
     .checkin-progress { margin-bottom: 26px; }
     .checkin-card h1,
