@@ -2519,10 +2519,18 @@ body.beyond-page > :where(main) > #call {
     padding-bottom: 40px;
 }
 
+.mobile-break {
+    display: none;
+}
+
 /* Shared layout for phones and small tablets */
 @media (max-width: 768px) {
     .desktop-break {
         display: none;
+    }
+
+    .mobile-break {
+        display: inline;
     }
 
     :root {
