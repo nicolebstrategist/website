@@ -15,7 +15,7 @@
     <!-- Open Graph -->
     <meta property="og:title" content="Nicole Badotti | Legal Information" />
     <meta property="og:description" content="Terms of Use, Disclaimer, Cookie Policy and Privacy Policy for nicolebadotti.com." />
-    <meta property="og:image" content="https://www.nicolebadotti.com/Images/nicolebadotti.jpg" />
+    <meta property="og:image" content="https://www.nicolebadotti.com/Images/nicole-badotti-home-portrait.jpg" />
     <meta property="og:url" content="https://www.nicolebadotti.com/conditions.html" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_GB" />
@@ -25,7 +25,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Nicole Badotti | Legal Information" />
     <meta name="twitter:description" content="Terms of Use, Disclaimer, Cookie Policy and Privacy Policy for nicolebadotti.com." />
-    <meta name="twitter:image" content="https://www.nicolebadotti.com/Images/nicolebadotti.jpg" />
+    <meta name="twitter:image" content="https://www.nicolebadotti.com/Images/nicole-badotti-home-portrait.jpg" />
 
     <!-- Canonical -->
     <link rel="canonical" href="https://www.nicolebadotti.com/conditions.html">
@@ -38,30 +38,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Montserrat:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
 
     <link rel="preload" as="image" href="/Images/logo.svg">
 
     <!-- CSS -->
     <link rel="stylesheet" href="./style.css">
 </head>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9GS43Z8V3T"></script>
-
-<script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-        dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-9GS43Z8V3T');
-</script>
 
 <body class="legal">
 
@@ -117,29 +102,22 @@
                 </a>
             </div>
 
-            <div class="burger-menu"
-                onclick="toggleMenu()"
-                aria-label="Open menu"
-                role="button">
-
-                &#9776;
-            </div>
+            <button class="burger-menu" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">&#9776;</button>
 
         </nav>
 
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="mobile-menu">
+        <div id="mobile-menu" class="mobile-menu" hidden>
 
-            <a href="./index.html" onclick="closeMenu()">Home</a>
-            <a href="./index.html#about" onclick="closeMenu()">About</a>
-            <a href="/beyond-your-skin.html" onclick="closeMenu()">Programmes</a>
-            <a href="./index.html#testimonials" onclick="closeMenu()">Testimonials</a>
-            <a href="./index.html#contact" onclick="closeMenu()">Contact</a>
+            <a href="./index.html">Home</a>
+            <a href="./index.html#about">About</a>
+            <a href="/beyond-your-skin.html">Programmes</a>
+            <a href="./index.html#testimonials">Testimonials</a>
+            <a href="./index.html#contact">Contact</a>
 
             <a href="./index.html#contact"
                 class="cta-button mobile-cta"
-                rel="noopener noreferrer"
-                onclick="closeMenu()">
+                rel="noopener noreferrer">
 
                 GET IN TOUCH
             </a>
@@ -432,7 +410,7 @@
     </main>
 
     <!-- Newsletter -->
-    <section class="nb-newsletter" aria-label="Newsletter signup">
+    <section id="newsletter" class="nb-newsletter" aria-label="Newsletter signup">
 
         <div class="nb-inner">
 
@@ -451,14 +429,16 @@
 
                 <form action="https://app.kit.com/forms/9322503/subscriptions"
                     method="post"
-                    id="nb-kit-form">
+                    aria-label="Newsletter signup">
 
-                    <input type="text"
+                    <label class="visually-hidden" for="newsletter-first-name">First name</label>
+                    <input id="newsletter-first-name" type="text"
                         name="fields[first_name]"
                         placeholder="First name"
                         autocomplete="given-name">
 
-                    <input type="email"
+                    <label class="visually-hidden" for="newsletter-email">Email address</label>
+                    <input id="newsletter-email" type="email"
                         name="email_address"
                         placeholder="Email address"
                         required
@@ -471,10 +451,6 @@
                     No spam. Unsubscribe at any time.
                 </p>
 
-                <p class="nb-success" id="nb-success">
-                    Success! Check your inbox (or spam/junk folders)
-                    to confirm your subscription.
-                </p>
 
             </div>
 
@@ -537,31 +513,8 @@
 
     </footer>
 
-    <!-- Cookie Consent -->
-    <script>
-
-        const savedConsent = localStorage.getItem("consentMode");
-
-        if (savedConsent) {
-
-            gtag("consent", "default", JSON.parse(savedConsent));
-
-        } else {
-
-            gtag("consent", "default", {
-                ad_storage: "denied",
-                analytics_storage: "denied",
-                personalization_storage: "denied",
-                functionality_storage: "denied",
-                security_storage: "granted"
-            });
-
-        }
-
-    </script>
-
     <!-- Cookie Banner -->
-    <div id="cookie-banner" class="cookie-banner">
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie preferences">
 
         <p>
             To ensure the best possible experience,
@@ -574,7 +527,7 @@
 
             <a id="learn-more"
                 href="/conditions.html#cookie-policy"
-                target="_blank">
+                target="_blank" rel="noopener">
 
                 Learn more
             </a>
@@ -591,71 +544,36 @@
     </div>
 
     <!-- Preferences Modal -->
-    <div id="preference-modal" style="display: none;">
-
-        <h2>Privacy Preferences</h2>
-
+    <div id="preference-modal" role="dialog" aria-modal="true" aria-labelledby="preference-title" aria-hidden="true" hidden>
+        <button class="preference-modal-close" type="button" aria-label="Close preferences">&times;</button>
+        <h2 id="preference-title">Privacy Preferences</h2>
         <ul>
-
             <li>
-                <label for="strictly-necessary">
-                    Essential Cookies
-                </label>
-
-                <input type="checkbox"
-                    checked
-                    disabled
-                    id="strictly-necessary">
+                <label for="strictly-necessary">Essential Cookies</label>
+                <input type="checkbox" checked disabled id="strictly-necessary">
             </li>
-
             <li>
-                <label for="performance">
-                    Performance Cookies
-                </label>
-
+                <label for="performance">Performance Cookies</label>
                 <input type="checkbox" id="performance">
             </li>
-
             <li>
-                <label for="functional">
-                    Functional Cookies
-                </label>
-
+                <label for="functional">Functional Cookies</label>
                 <input type="checkbox" id="functional">
             </li>
-
             <li>
-                <label for="targeting">
-                    Advertising Cookies
-                </label>
-
+                <label for="targeting">Advertising Cookies</label>
                 <input type="checkbox" id="targeting">
             </li>
-
         </ul>
-
-        <a href="./conditions.html#cookie-policy"
-            target="_blank">
-
-            Learn more
-        </a>
-
+        <a href="./conditions.html#cookie-policy" target="_blank" rel="noopener noreferrer">Learn more</a>
         <div class="buttons-modal">
-
-            <button id="save-preferences">
-                Save Preferences
-            </button>
-
-            <button id="preference-accept-all">
-                Accept All
-            </button>
-
+            <button id="save-preferences">Save Preferences</button>
+            <button id="preference-accept-all">Accept All</button>
         </div>
-
     </div>
 
     <!-- JS -->
-    <script src="./script.js"></script>
+    <script src="./script.js" defer></script>
 
 </body>
 </html>

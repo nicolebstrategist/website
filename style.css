@@ -41,19 +41,8 @@ section {
     scroll-margin-top: 90px;
 }
 
-body.beyond-page > section + section {
+body.beyond-page > :where(main) > section + section {
     position: relative;
-}
-
-body.beyond-page > section + section:not(.nb-newsletter)::before {
-    content: none;
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 400px;
-    height: 1px;
-    background: var(--accent);
-    transform: translateX(-50%);
 }
 
 img {
@@ -123,11 +112,6 @@ li {
     margin-bottom: 12px;
 }
 
-.phrase {
-    text-align: center;
-    line-height: 1.3;
-}
-
 .bee-icon {
     width: 34px;
     margin: 30px auto 0;
@@ -137,7 +121,6 @@ li {
 /* Shared centred containers */
 #home,
 #about,
-#services,
 #testimonials,
 #contact,
 .footer-inner,
@@ -360,15 +343,6 @@ HERO
     color: var(--accent);
 }
 
-.problem-inner .problem-takeaway {
-    margin-top: 24px;
-    color: var(--accent);
-    font-family: "DM Sans", sans-serif;
-    font-size: 22px;
-    font-weight: 600;
-    text-align: center;
-}
-
 .hero-image {
     width: 80%;
     box-shadow: none;
@@ -483,21 +457,6 @@ ABOUT
     text-align: center;
 }
 
-.about-highlight .phrase {
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 0 28px;
-    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-    color: var(--accent);
-    font-size: 34px;
-    line-height: 1.3;
-    text-align: center;
-}
-
-.mobile-break {
-    display: none;
-}
-
 .about-highlight .bee-icon {
     margin: 30px auto 0;
 }
@@ -517,14 +476,11 @@ ABOUT
     padding: 0;
 }
 
-.change-section .about-inner {
+.change-section .about-content {
+    width: 100%;
+    max-width: 976px;
+    margin-inline: auto;
     padding: 72px 28px;
-}
-
-.change-section .change-emphasis {
-    margin-top: 22px;
-    color: var(--ink);
-    font-size: 19px;
 }
 
 .dimensions-section {
@@ -581,12 +537,6 @@ ABOUT
 
 .dimension-card p {
     text-align: left;
-}
-
-.dimensions-conclusion {
-    max-width: 920px;
-    margin: 34px auto 0;
-    text-align: center;
 }
 
 .why-section {
@@ -789,35 +739,7 @@ PROGRAMMES
     margin: 20px 0px 20px;
 }
 
-#the-foundation{
-    max-width: 80%;
-}
-
-#the-foundation p{
-    margin: 10px 0px;
-}
-
-#the-foundation ul{
-    list-style: disc;
-    margin: 20px 20px 25px;
-    padding-left: 1.2em;
-}
-
-#respect-method{
-    max-width: none;
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    background: #fffaf4;
-    padding: 20px 0;
-}
-
-.respect-method-wrap {
-    max-width: 80%;
-    margin: 0 auto;
-    padding: 0 28px;
-}
-
-.respect-method-inner {
+.programme-hero-inner {
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
     gap: 10px;
@@ -825,156 +747,57 @@ PROGRAMMES
     margin-top: 20px;
 }
 
-.respect-method-image img {
-    width: 65%;
+.programme-hero-image img {
+    width: 67%;
     display: block;
     margin: 0 auto;
     border-radius: 26px;
 }
 
-#respect-method h2,
-#respect-method h3,
-#respect-method h4,
-#respect-method p,
-#respect-method ul{
+#beyond-your-skin h2,
+#beyond-your-skin h3,
+#beyond-your-skin h4,
+#beyond-your-skin p,
+#beyond-your-skin ul{
     max-width: 100%;
 }
 
-#respect-method p{
-    margin: 10px 0px;
-}
-
-#respect-method ul{
-    list-style: disc;
-    margin: 20px 20px 25px;
-    padding-left: 1.2em;
-}
-
-#respect-method ul.intro{
-    list-style: decimal;
-    margin: 20px 20px 25px;
-}
-
-.respect-method-cta{
-    grid-column: 1 / -1;
-    text-align: center;
-}
-
-#respect-method .cta-button{
-    background: transparent;
-    color: #f36a2e;
-    align-self: center;
-    margin-top: 8px;
-    padding: 12px 18px;
-    border: none;
-    border-radius: 999px;
-    background: transparent;
-    border: 1.5px solid var(--accent);
-}
-
-#respect-method-page h2,
-#respect-method-page h3,
-#respect-method-page h4,
-#respect-method-page p,
-#respect-method-page ul{
-    max-width: 100%;
-}
-
-#respect-method-page p, #introduction p, #foundation p{
+#beyond-your-skin p, #coaching-approach p, #coaching-focus-areas p{
     margin: 14px 0px;
 }
 
-#respect-method-page ul{
+#beyond-your-skin ul{
     list-style: disc;
     margin: 20px 20px 25px;
     padding-left: 1.2em;
 }
 
-#respect-method-page ul.intro{
-    list-style: decimal;
-    margin: 20px 20px 25px;
-}
-
-#respect-method-page-cta{
-    text-align: center;
-    margin-top: 35px;
-}
-
-#respect-method-page .cta-button{
+#beyond-your-skin .cta-button{
     padding: 14px 26px;
 }
 
-.highlight {
-    font-weight: 400;
-}
-
-#the-growth {
-    max-width: 80%;
-    min-height: 90dvh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-#projects {
-    max-width: none;
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    background: #fffaf4;
-    padding: 20px 0;
-}
-
-#projects .container {
-    max-width: 80%;
-    margin: 0 auto;
-    padding: 0 28px;
-}
-
-#projects h2, #projects h4, #projects p{
-    text-align: left;
-}
-
-#the-growth p, #projects p{
-    margin: 10px 0px;
-}
-
-#the-growth ul{
+#coaching-focus-areas ul{
     list-style: disc;
     margin: 20px 20px 25px;
     padding-left: 1.2em;
 }
 
-#foundation ul{
-    list-style: disc;
-    margin: 20px 20px 25px;
-    padding-left: 1.2em;
-}
-
-.foundation-inner {
+.coaching-focus-inner {
     display: grid;
     grid-template-columns: 0.8fr 1.2fr;
     align-items: center;
 }
 
-.foundation-inner .journey-image img {
-    width: 60%;
-    max-width: 480px;
-    display: block;
-    margin: 0 auto;
-    transform: scaleX(-1);
-    border-radius: 26px;
-}
-
-.foundation-content h2,
-.foundation-content p {
+.coaching-focus-content h2,
+.coaching-focus-content p {
     text-align: left;
 }
 
-.foundation-content ul {
+.coaching-focus-content ul {
     text-align: left;
 }
 
-#introduction {
+#coaching-approach {
     background: #fffaf4;
     width: 100vw;
     max-width: none;
@@ -983,54 +806,54 @@ PROGRAMMES
     padding: 60px max(28px, calc((100% - 850px) / 2));
 }
 
-#introduction h2 {
+#coaching-approach h2 {
     text-align: center;
 }
 
-#introduction p {
+#coaching-approach p {
     text-align: justify;
 }
 
-#introduction h2,
+#coaching-approach h2,
 #call h2{
     margin-bottom: 20px;
 }
 
-#right-for-you ul{
+#investment-and-inclusions ul{
     list-style: disc;
     margin: 20px 0 25px;
     padding-left: 1.2em;
     text-align: left;
 }
 
-#right-for-you h4 {
+#investment-and-inclusions h4 {
     text-align: center;
     font-size: 22px;
     margin-bottom: 5px;
 }
 
-#right-for-you .price {
+#investment-and-inclusions .price {
     text-align: center;
     margin-bottom: 20px;
 }
 
-.right-inner {
+.programme-details-inner {
     max-width: 900px;
     width: 100%;
     margin: 0 auto;
     text-align: left;
 }
 
-.right-inner h2 {
+.programme-details-inner h2 {
     text-align: center;
     margin-top: 30px;
 }
 
-.right-inner > h2 + p {
+.programme-details-inner > h2 + p {
     margin: 20px 0 20px 0;
 }
 
-#is-this-for-you {
+#programme-fit {
     width: 100vw;
     max-width: none;
     min-height: 60vh;
@@ -1068,7 +891,7 @@ PROGRAMMES
     text-align: left;
 }
 
-#right-for-you {
+#investment-and-inclusions {
     min-height: 60vh;
     display: grid;
     place-items: center;
@@ -1213,12 +1036,6 @@ body.programmes #contact .contact-right {
     text-align: left;
 }
 
-#contact .contact-info {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
 #contact p {
     margin: 0;
     text-align: center;
@@ -1246,11 +1063,6 @@ body.programmes #contact .contact-right {
 #contact .contact-image {
     width: 60%;
     max-width: 450px;
-}
-
-#contact .contact-image2 {
-    width: 60%;
-    max-width: 500px;
 }
 
 /* =========================
@@ -1369,9 +1181,9 @@ CONTACT FORM
 }
 
 /* =========================
-RESPECT METHOD TESTIMONIALS
+PROGRAMME TESTIMONIALS
 ========================= */
-#rm-testimonials {
+#programme-testimonials {
     background: #fffaf4;
     width: 100vw;
     max-width: none;
@@ -1380,17 +1192,17 @@ RESPECT METHOD TESTIMONIALS
     text-align: center;
 }
 
-#rm-testimonials h2 {
+#programme-testimonials h2 {
     max-width: var(--container);
     margin: 0 auto 40px;
 }
 
-#rm-testimonials blockquote {
+#programme-testimonials blockquote {
     max-width: 780px;
     margin: 0 auto 40px;
 }
 
-#rm-testimonials blockquote p {
+#programme-testimonials blockquote p {
     font-family: "DM Sans", sans-serif;
     font-size: 18px;
     line-height: 1.6;
@@ -1399,7 +1211,7 @@ RESPECT METHOD TESTIMONIALS
     font-style: italic;
 }
 
-#rm-testimonials cite {
+#programme-testimonials cite {
     display: block;
     margin-top: 12px;
     font-family: "Montserrat", sans-serif;
@@ -1412,7 +1224,7 @@ RESPECT METHOD TESTIMONIALS
 /* =========================
 OTHER PROGRAMMES — section-specific styling only
 ========================= */
-body.beyond-page > #other-programmes {
+body.beyond-page > :where(main) > #other-coaching-options {
     width: min(100%, 956px);
     max-width: 956px;
     min-height: 0;
@@ -1426,53 +1238,53 @@ body.beyond-page > #other-programmes {
 }
 
 /* Keep the same readable text alignment used across the programme page. */
-#other-programmes > div {
+#other-coaching-options > div {
     width: 100%;
     max-width: 900px;
     margin: 0 auto;
 }
 
-#other-programmes h2 {
+#other-coaching-options h2 {
     margin: 0 0 16px;
     text-align: center;
 }
 
-#other-programmes h3 {
+#other-coaching-options h3 {
     margin: 0 0 8px;
     text-align: left;
 }
 
-#other-programmes h4 {
+#other-coaching-options h4 {
     margin: 0 0 12px;
     text-align: left;
 }
 
-#other-programmes p {
+#other-coaching-options p {
     margin: 0 0 12px;
     text-align: justify;
 }
 
-#other-programmes ul {
+#other-coaching-options ul {
     margin: 8px 0 0;
     padding-left: 1.2em;
     list-style: disc;
 }
 
-#other-programmes li {
+#other-coaching-options li {
     margin: 0 0 8px;
     padding-left: 4px;
     line-height: 1.55;
     text-align: left;
 }
 
-#other-programmes li::marker {
+#other-coaching-options li::marker {
     color: var(--accent);
 }
 
 /* =========================
 COLLABORATION — section-specific styling only
 ========================= */
-body.beyond-page > #collaboration {
+body.beyond-page > :where(main) > #collaboration {
     width: min(100%, 956px);
     max-width: 956px;
     min-height: 0;
@@ -1515,7 +1327,7 @@ body.beyond-page > #collaboration {
 }
 
 @media (max-width: 768px) {
-    body.beyond-page > #collaboration {
+    body.beyond-page > :where(main) > #collaboration {
         padding: 40px 28px;
     }
 }
@@ -1566,14 +1378,6 @@ NEWSLETTER BANNER
     line-height: 1.35;
     color: #fff;
     margin-bottom: 0.35rem;
-}
-
-.nb-tagline {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 300;
-    font-size: 0.9rem;
-    letter-spacing: 0.03em;
-    color: rgba(255,255,255,0.6);
 }
 
 .nb-divider {
@@ -1652,218 +1456,6 @@ NEWSLETTER BANNER
     color: rgba(255,255,255,0.6);
     font-style: italic;
 }
-
-.nb-success {
-    display: none;
-    font-family: "Montserrat", sans-serif;
-    font-style: italic;
-    font-weight: 300;
-    font-size: 0.95rem;
-    color: #fff;
-    line-height: 1.6;
-}
-
-.nb-form--success {
-    flex: 0 0 320px;
-}
-
-/* =========================
-SELF-RESPECT MAP SECTION
-========================= */
-#self-respect-map {
-    width: 100vw;
-    max-width: none;
-    margin-left: calc(50% - 50vw);
-    padding: 0;
-    min-height: 90vh;
-    display: flex;
-    flex-direction: column;
-}
-
-.srm-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    padding: 60px 28px;
-    text-align: center;
-    background: #fbf3e6;
-}
-
-#self-respect-map h2 {
-    margin-bottom: 4px;
-}
-
-#self-respect-map p {
-    max-width: 800px;
-    text-align: center;
-}
-
-#self-respect-map .cta-button {
-    margin-top: 50px;
-}
-
-/* =========================
-EXIT-INTENT POPUP (removed)
-========================= */
-.exit-popup {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.5s ease, visibility 0.5s ease;
-}
-
-.exit-popup.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.exit-popup-card {
-    background: #fffaf4;
-    border-radius: 12px;
-    padding: 48px 44px;
-    max-width: 500px;
-    width: 100%;
-    position: relative;
-    text-align: center;
-}
-
-.exit-popup-close {
-    position: absolute;
-    top: 14px;
-    right: 18px;
-    background: none;
-    border: none;
-    font-size: 26px;
-    line-height: 1;
-    cursor: pointer;
-    color: var(--ink);
-    opacity: 0.5;
-    transition: opacity 0.2s ease;
-}
-
-.exit-popup-close:hover {
-    opacity: 1;
-}
-
-.exit-popup-heading {
-    font-family: "Playfair Display", serif;
-    color: var(--accent);
-    font-size: 30px;
-    margin: 8px 0 12px;
-}
-
-.exit-popup-desc {
-    font-family: "DM Sans", sans-serif;
-    color: var(--ink);
-    font-size: 16px;
-    margin-bottom: 24px;
-}
-
-.exit-popup-card form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.exit-popup-card input {
-    padding: 12px 16px;
-    border: 1px solid rgba(0,0,0,0.15);
-    border-radius: var(--pill);
-    font-family: "DM Sans", sans-serif;
-    font-size: 15px;
-    background: #fff;
-    width: 100%;
-    box-sizing: border-box;
-    outline: none;
-}
-
-.exit-popup-card input:focus {
-    border-color: var(--accent);
-}
-
-.exit-popup-card button[type="submit"] {
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: var(--pill);
-    padding: 13px 20px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    font-size: 13px;
-    letter-spacing: 0.3px;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-}
-
-.exit-popup-card button[type="submit"]:hover {
-    opacity: 0.88;
-}
-
-.exit-popup-privacy {
-    color: var(--ink) !important;
-    opacity: 0.45;
-    margin-bottom: 0;
-    text-align: center;
-}
-
-.exit-popup-success {
-    display: none;
-    font-family: "DM Sans", sans-serif;
-    font-style: italic;
-    color: var(--accent);
-    margin-top: 16px;
-}
-
-/* =========================
-SUBSCRIBE SUCCESS
-========================= */
-#subscribe-success {
-    min-height: calc(100vh - 90px);
-    max-width: none;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 80px 28px;
-    gap: 20px;
-    box-sizing: border-box;
-}
-
-#subscribe-success h1 {
-    margin-bottom: 0;
-}
-
-#subscribe-success p {
-    max-width: 500px;
-    margin: 0;
-    text-align: center;
-}
-
-#subscribe-success .bee-icon {
-    margin-bottom: 8px;
-}
-
-#subscribe-success .cta-button {
-    margin-top: 12px;
-}
-
-.exit-popup-success p{
-    text-align: center;
-} 
-
 
 /* =========================
 FOOTER
@@ -2250,14 +1842,11 @@ body.legal .legal-section a:hover {
     opacity: 0.85;
 }
 
-
-
-
 /* =========================
 FOUNDATION — FULL-WIDTH LAYOUT
 ========================= */
 
-section#foundation {
+section#coaching-focus-areas {
     width: min(100%, 1060px);
     min-height: auto !important;
     height: auto;
@@ -2266,44 +1855,44 @@ section#foundation {
     margin-top: 0;
 }
 
-section#foundation .foundation-inner {
+section#coaching-focus-areas .coaching-focus-inner {
     display: block;
     width: 100%;
     max-width: 1800px;
     margin: 0 auto;
 }
 
-section#foundation .foundation-content {
+section#coaching-focus-areas .coaching-focus-content {
     display: block;
     width: 100%;
     max-width: none;
 }
 
-section#foundation h2 {
+section#coaching-focus-areas h2 {
     text-align: center;
     margin: 0 0 35px;
 }
 
-section#foundation p {
+section#coaching-focus-areas p {
     text-align: left;
     margin-bottom: 24px;
 }
 
-section#foundation .foundation-list {
+section#coaching-focus-areas .coaching-focus-list {
     display: block;
     list-style: disc;
     padding-left: 28px;
     margin: 0;
 }
 
-section#foundation .foundation-list li {
+section#coaching-focus-areas .coaching-focus-list li {
     display: list-item;
     text-align: left;
     margin-bottom: 20px;
     line-height: 1.5;
 }
 
-section#foundation .foundation-list li:last-child {
+section#coaching-focus-areas .coaching-focus-list li:last-child {
     margin-bottom: 0;
 }
 
@@ -2311,7 +1900,7 @@ section#foundation .foundation-list li:last-child {
 JOURNEY SECTION
 ========================= */
 
-#journey {
+#programme-journey {
     background: #fffaf4;
     width: 100vw;
     max-width: none;
@@ -2328,13 +1917,6 @@ JOURNEY SECTION
     justify-content: center;
     align-items: center;
     gap: 24px;
-}
-
-.journey-intro {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    text-align: left;
 }
 
 .journey-heading {
@@ -2359,24 +1941,6 @@ JOURNEY SECTION
 .journey-box p {
     text-align: left;
     margin-top: 8px;
-}
-
-.journey-outro {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-}
-
-.journey-outro p {
-    text-align: left;
-    margin: 0 0 12px;
-}
-
-.journey-image img {
-    width: 100%;
-    max-width: 480px;
-    display: block;
-    margin: 0 auto;
 }
 
 /* =========================
@@ -2408,10 +1972,6 @@ RESPONSIVE
     li {
         font-size: 16px;
     }
-
-    body.beyond-page > section + section:not(.nb-newsletter)::before {
-    width: 200px;
-}
 
     #change-heading {
         text-align: center;
@@ -2470,10 +2030,6 @@ RESPONSIVE
         letter-spacing: 0.3px;
     }
 
-        .mobile-break {
-        display: block;
-    }
-
     #home {
         grid-template-columns: 1fr;
         gap: 28px;
@@ -2508,12 +2064,6 @@ RESPONSIVE
         padding: 44px 0 52px;
     }
 
-    .about-highlight .phrase {
-        font-size: 26px;
-        line-height: 1.5;
-        padding: 0 28px;
-    }
-
     .about-inner {
         grid-template-columns: 1fr;
         padding: 30px 28px;
@@ -2522,57 +2072,12 @@ RESPONSIVE
     #about .about-inner { min-height: 0; }
     #about .about-content { min-height: 0; gap: 18px; padding: 12px 0; }
 
-    .change-section .about-inner {
+    .change-section .about-content {
         padding: 42px 28px;
     }
 
     .about-box h3 {
         font-size: 30px;
-    }
-
-    #services {
-        padding: 56px 18px;
-    }
-
-    .services-inner {
-        display: block;
-    }
-
-    #services .service-box {
-        padding: 0 15px 20px;
-    }
-
-    #services .service-box h3:first-child {
-    margin-top: 10px;
-    }
-
-    #services .service-box h3 {
-        font-size: 22px;
-        text-align: center;
-    }
-
-    #services .transformation {
-        margin-top: 15px;
-        text-align: center;
-    }
-
-    #services .transformation .phrase {
-        font-size: 26px;
-        text-align: center;
-        line-height: 1.5;
-    }
-
-    #services .transformation .bee-icon {
-        margin: 30px auto;
-    }
-
-    #services .approach {
-        padding-top: 50px;
-    }
-
-    #services .approach h3 {
-        font-size: 24px;
-        text-align: center;
     }
 
     #testimonials {
@@ -2616,47 +2121,17 @@ RESPONSIVE
         margin-top: 20px;
     }
 
-    .espaco-inner {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .espaco-text {
-        text-align: left;
-    }
-
     body.programmes .services-hero::after {
         width: 100px;
-    } 
-
-    #the-foundation {
-        max-width: 100%;
     }
 
-    body.programmes #the-foundation > * {
-        max-width: 100%;
-    } 
-
-    .respect-method-wrap {
-        max-width: 100%;
-    }
-
-    .respect-method-inner {
+    .programme-hero-inner {
         grid-template-columns: 1fr;
         gap: 10px;
     }
 
-    .respect-method-text { order: 1; }
-    .respect-method-cta  { order: 2; }
-    .respect-method-image { order: 3; }
-    
-    #the-growth {
-        max-width: 100%;
-    }
-
-    #projects .container {
-        max-width: 100%;
-    } 
+    .programme-hero-text { order: 1; }
+    .programme-hero-image { order: 3; }
 
     #contact {
         padding: 80px 0;
@@ -2726,34 +2201,23 @@ RESPONSIVE
         margin-right: auto;
     }
 
-    #contact .contact-image,
-    #contact .contact-image2 {
+    #contact .contact-image {
         max-width: 340px;
         width: 80%;
     }
 
-    #introduction h2,
-    #introduction p {
+    #coaching-approach h2,
+    #coaching-approach p {
         text-align: center;
     }
 
-    .foundation-content h2,
-    .foundation-content p {
+    .coaching-focus-content h2,
+    .coaching-focus-content p {
         text-align: center;
     }
 
-    .foundation-inner {
+    .coaching-focus-inner {
         grid-template-columns: 1fr;
-    }
-
-    .foundation-inner .journey-image {
-        order: 2;
-    }
-
-    .foundation-inner .journey-image img {
-        max-width: 340px;
-        width: 100%;
-        margin: 0 auto;
     }
 
     .journey-inner {
@@ -2953,7 +2417,6 @@ img { max-width: 100%; }
     .dimensions-grid { grid-template-columns: 1fr; gap: 14px; }
     .dimension-card { padding: 18px; }
     .dimensions-intro { margin-bottom: 26px; }
-    .dimensions-conclusion { margin-top: 26px; text-align: left; }
     .cookie-banner { flex-direction: column; align-items: stretch; padding: 12px 16px; max-height: 55vh; overflow: auto; }
     .cookie-banner p { margin: 0; text-align: left; }
     .cookie-banner .buttons { margin: 0; display: grid; grid-template-columns: 1fr 1fr; }
@@ -2995,55 +2458,54 @@ img { max-width: 100%; }
     border: 0;
 }
 
-body.beyond-page > #respect-method-page,
-body.beyond-page > #introduction,
-body.beyond-page > #foundation,
-body.beyond-page > #journey,
-body.beyond-page > #right-for-you,
-body.beyond-page > #is-this-for-you,
-body.beyond-page > #rm-testimonials,
-body.beyond-page > #call {
+body.beyond-page > :where(main) > #beyond-your-skin,
+body.beyond-page > :where(main) > #coaching-approach,
+body.beyond-page > :where(main) > #coaching-focus-areas,
+body.beyond-page > :where(main) > #programme-journey,
+body.beyond-page > :where(main) > #investment-and-inclusions,
+body.beyond-page > :where(main) > #programme-fit,
+body.beyond-page > :where(main) > #programme-testimonials,
+body.beyond-page > :where(main) > #call {
     background-color: #fffaf4;
 }
 
-body.beyond-page > #respect-method-page h1 {
+body.beyond-page > :where(main) > #beyond-your-skin h1 {
     text-align: center;
 }
 
-body.beyond-page > #respect-method-page .subtitle {
+body.beyond-page > :where(main) > #beyond-your-skin .subtitle {
     text-align: center;
 }
 
-body.beyond-page > #respect-method-page .respect-method-inner {
+body.beyond-page > :where(main) > #beyond-your-skin .programme-hero-inner {
     align-items: center;
     column-gap: 80px;
 }
 
-body.beyond-page > #respect-method-page .respect-method-text {
+body.beyond-page > :where(main) > #beyond-your-skin .programme-hero-text {
     max-width: 80%;
     margin-left: auto;
     margin-right: 0;
     text-align: left;
 }
 
-body.beyond-page > #respect-method-page .respect-method-image img {
+body.beyond-page > :where(main) > #beyond-your-skin .programme-hero-image img {
     margin-left: 0;
     margin-right: auto;
 }
 
-body.beyond-page .respect-method-image img,
-body.beyond-page .journey-image img,
+body.beyond-page .programme-hero-image img,
 body.beyond-page .contact-image {
     border-radius: 26px;
 }
 
 @media (max-width: 768px) {
-    body.beyond-page > #respect-method-page .respect-method-text {
+    body.beyond-page > :where(main) > #beyond-your-skin .programme-hero-text {
         max-width: 100%;
         margin-inline: auto;
     }
 
-    body.beyond-page > #respect-method-page .respect-method-image img {
+    body.beyond-page > :where(main) > #beyond-your-skin .programme-hero-image img {
         width: 100%;
         margin-inline: auto;
     }
@@ -3053,75 +2515,75 @@ body.beyond-page {
     background-color: #fffaf4;
 }
 
-body.beyond-page > #introduction {
+body.beyond-page > :where(main) > #coaching-approach {
     width: min(100%, 1060px);
     margin: 0 auto;
     padding: 60px 28px;
 }
 
-body.beyond-page > #journey {
+body.beyond-page > :where(main) > #programme-journey {
     width: min(100%, 956px);
     max-width: 956px;
     margin: 0 auto;
 }
 
-body.beyond-page > #right-for-you,
-body.beyond-page > #is-this-for-you {
+body.beyond-page > :where(main) > #investment-and-inclusions,
+body.beyond-page > :where(main) > #programme-fit {
     width: min(100%, 956px);
     max-width: 956px;
     margin: 0 auto;
 }
 
-body.beyond-page > #rm-testimonials {
+body.beyond-page > :where(main) > #programme-testimonials {
     width: min(100%, 840px);
     max-width: 840px;
     margin: 0 auto;
 }
 
-body.beyond-page > #respect-method-page,
-body.beyond-page > #introduction,
-body.beyond-page > #foundation,
-body.beyond-page > #journey,
-body.beyond-page > #right-for-you,
-body.beyond-page > #is-this-for-you,
-body.beyond-page > #rm-testimonials,
-body.beyond-page > #call {
+body.beyond-page > :where(main) > #beyond-your-skin,
+body.beyond-page > :where(main) > #coaching-approach,
+body.beyond-page > :where(main) > #coaching-focus-areas,
+body.beyond-page > :where(main) > #programme-journey,
+body.beyond-page > :where(main) > #investment-and-inclusions,
+body.beyond-page > :where(main) > #programme-fit,
+body.beyond-page > :where(main) > #programme-testimonials,
+body.beyond-page > :where(main) > #call {
     height: auto;
     min-height: 0;
 }
 
-body.beyond-page > section:not(.nb-newsletter) {
+body.beyond-page > :where(main) > section:not(.nb-newsletter) {
     align-items: center;
     justify-content: center;
 }
 
-body.beyond-page > section:not(.nb-newsletter) > * {
+body.beyond-page > :where(main) > section:not(.nb-newsletter) > * {
     width: 100%;
 }
 
-body.beyond-page > #respect-method-page,
-body.beyond-page > #introduction,
-body.beyond-page > #foundation,
-body.beyond-page > #journey,
-body.beyond-page > #right-for-you,
-body.beyond-page > #is-this-for-you,
-body.beyond-page > #rm-testimonials,
-body.beyond-page > #call {
+body.beyond-page > :where(main) > #beyond-your-skin,
+body.beyond-page > :where(main) > #coaching-approach,
+body.beyond-page > :where(main) > #coaching-focus-areas,
+body.beyond-page > :where(main) > #programme-journey,
+body.beyond-page > :where(main) > #investment-and-inclusions,
+body.beyond-page > :where(main) > #programme-fit,
+body.beyond-page > :where(main) > #programme-testimonials,
+body.beyond-page > :where(main) > #call {
     padding-top: 40px;
     padding-bottom: 40px;
 }
 
 @media (max-width: 768px) {
-    body.beyond-page > section:not(.nb-newsletter) {
+    body.beyond-page > :where(main) > section:not(.nb-newsletter) {
         padding: 40px 28px;
     }
 
-    body.beyond-page > section[id]:not(.nb-newsletter) {
+    body.beyond-page > :where(main) > section[id]:not(.nb-newsletter) {
         padding-left: 28px;
         padding-right: 28px;
     }
 
-    body.beyond-page > #call .contact-image {
+    body.beyond-page > :where(main) > #call .contact-image {
         width: 100%;
     }
 }

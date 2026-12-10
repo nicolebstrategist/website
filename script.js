@@ -1,4 +1,3 @@
-/* Google Consent Mode defaults are set in index.html before this file runs. */
 document.addEventListener("DOMContentLoaded", () => {
     "use strict";
 
@@ -7,6 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const consentDenied = {
         ad_storage: "denied",
         analytics_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
         personalization_storage: "denied",
         functionality_storage: "denied",
         security_storage: "granted"
@@ -14,6 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const consentAccepted = {
         ad_storage: "granted",
         analytics_storage: "granted",
+        ad_user_data: "granted",
+        ad_personalization: "granted",
         personalization_storage: "granted",
         functionality_storage: "granted",
         security_storage: "granted"
@@ -24,28 +27,45 @@ document.addEventListener("DOMContentLoaded", () => {
             const value = localStorage.getItem(CONSENT_KEY);
             if (!value) return null;
             const parsed = JSON.parse(value);
-            return parsed && typeof parsed === "object" ? { ...consentDenied, ...parsed } : null;
+            if (!parsed || !["denied", "granted"].includes(parsed.analytics_storage)) return null;
+            const consent = { ...consentDenied };
+            for (const key of Object.keys(consent)) {
+                if (parsed[key] === "granted") consent[key] = "granted";
+            }
+            return consent;
         } catch (_) {
             return null;
         }
     }
 
-    function loadAnalytics() {
-        if (window.__analyticsLoaded || !GA_ID) return;
-        window.__analyticsLoaded = true;
-        window.gtag("js", new Date());
-        window.gtag("config", GA_ID);
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+        window.dataLayer.push(arguments);
+    }
+
+    let consent = readConsent();
+    let analyticsLoaded = false;
+
+    function applyConsent(command, preferences) {
+        const analyticsAllowed = preferences.analytics_storage === "granted";
+        window[`ga-disable-${GA_ID}`] = !analyticsAllowed;
+        gtag("consent", command, preferences);
+        if (!analyticsAllowed || analyticsLoaded) return;
+
+        analyticsLoaded = true;
+        gtag("js", new Date());
+        gtag("config", GA_ID);
         const script = document.createElement("script");
         script.async = true;
         script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
         document.head.appendChild(script);
     }
 
-    function saveConsent(consent) {
-        try { localStorage.setItem(CONSENT_KEY, JSON.stringify(consent)); }
+    function saveConsent(preferences) {
+        consent = preferences;
+        try { localStorage.setItem(CONSENT_KEY, JSON.stringify(preferences)); }
         catch (_) { /* Consent still applies for this page session when storage is unavailable. */ }
-        window.gtag("consent", "update", consent);
-        if (consent.analytics_storage === "granted") loadAnalytics();
+        applyConsent("update", preferences);
         if (cookieBanner) cookieBanner.hidden = true;
         closePreferences(false, false);
     }
@@ -73,8 +93,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
-    window.toggleMenu = () => setMenuOpen(Boolean(mobileMenu && mobileMenu.hidden));
-    window.closeMenu = () => setMenuOpen(false);
 
     // Cookie preferences and Google Analytics consent.
     const cookieBanner = document.getElementById("cookie-banner");
@@ -91,16 +109,16 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!preferenceModal) return;
         preferenceModal.hidden = true;
         preferenceModal.setAttribute("aria-hidden", "true");
-        if (showBannerWithoutConsent && !readConsent() && cookieBanner) cookieBanner.hidden = false;
+        if (showBannerWithoutConsent && !consent && cookieBanner) cookieBanner.hidden = false;
         if (restoreFocus && preferenceOpener) preferenceOpener.focus();
     }
     function openPreferences() {
         if (!preferenceModal) return;
         preferenceOpener = document.activeElement;
-        const consent = readConsent() || consentDenied;
-        if (performance) performance.checked = consent.analytics_storage === "granted";
-        if (functional) functional.checked = consent.functionality_storage === "granted";
-        if (targeting) targeting.checked = consent.ad_storage === "granted" && consent.personalization_storage === "granted";
+        const preferences = consent || consentDenied;
+        if (performance) performance.checked = preferences.analytics_storage === "granted";
+        if (functional) functional.checked = preferences.functionality_storage === "granted";
+        if (targeting) targeting.checked = preferences.ad_storage === "granted" && preferences.personalization_storage === "granted";
         preferenceModal.hidden = false;
         preferenceModal.setAttribute("aria-hidden", "false");
         if (cookieBanner) cookieBanner.hidden = true;
@@ -142,17 +160,21 @@ document.addEventListener("DOMContentLoaded", () => {
     if (customiseButton) customiseButton.addEventListener("click", openPreferences);
     const saveButton = document.getElementById("save-preferences");
     const acceptFromModal = document.getElementById("preference-accept-all");
-    if (saveButton) saveButton.addEventListener("click", () => saveConsent({
-        analytics_storage: performance && performance.checked ? "granted" : "denied",
-        functionality_storage: functional && functional.checked ? "granted" : "denied",
-        ad_storage: targeting && targeting.checked ? "granted" : "denied",
-        personalization_storage: targeting && targeting.checked ? "granted" : "denied",
-        security_storage: "granted"
-    }));
+    if (saveButton) saveButton.addEventListener("click", () => {
+        const advertising = targeting?.checked ? "granted" : "denied";
+        saveConsent({
+            ...consentDenied,
+            analytics_storage: performance?.checked ? "granted" : "denied",
+            functionality_storage: functional?.checked ? "granted" : "denied",
+            ad_storage: advertising,
+            ad_user_data: advertising,
+            ad_personalization: advertising,
+            personalization_storage: advertising
+        });
+    });
     if (acceptFromModal) acceptFromModal.addEventListener("click", () => saveConsent(consentAccepted));
-    const savedConsent = readConsent();
-    if (cookieBanner) cookieBanner.hidden = Boolean(savedConsent);
-    if (savedConsent && savedConsent.analytics_storage === "granted") loadAnalytics();
+    if (cookieBanner) cookieBanner.hidden = Boolean(consent);
+    applyConsent("default", consent || consentDenied);
 
     // Testimonial carousel: pause while interacted with, hidden, or reduced motion is requested.
     const track = document.querySelector(".testimonial-track");
@@ -196,12 +218,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if ("IntersectionObserver" in window && !reducedMotion.matches) {
         const selectors = [
             ".hero-text", ".hero-image", ".hero-badges", ".about-highlight", "#contact .contact-inner",
-            "#the-foundation", "#respect-method", "#the-growth", "#projects .container", ".legal-hero",
-            ".services-hero", "#self-respect-map", "#respect-method-page .container", "#introduction",
-            "#foundation", "#journey", "#right-for-you", "#rm-testimonials", "#call"
+            ".legal-hero", "#beyond-your-skin .container", "#coaching-approach",
+            "#coaching-focus-areas", "#programme-journey", "#investment-and-inclusions", "#programme-testimonials", "#call"
         ];
         document.querySelectorAll(selectors.join(",")).forEach(element => element.classList.add("fade-in"));
-        document.querySelectorAll("#services .service-box, .legal-section").forEach((element, index) => {
+        document.querySelectorAll(".legal-section").forEach((element, index) => {
             element.classList.add("fade-in");
             element.style.transitionDelay = `${index * 0.07}s`;
         });
@@ -214,5 +235,4 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelectorAll(".fade-in").forEach(element => observer.observe(element));
     }
 
-    // The newsletter form keeps its native provider action so success and errors are real responses.
 });

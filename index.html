@@ -16,7 +16,7 @@
     <!-- Social Media Meta Tags -->
     <meta property="og:title" content="Nicole Badotti | Health and Wellness Coach"/>
     <meta property="og:description" content="I help women treat themselves with the kindness and respect with which they treat everyone else." />
-    <meta property="og:image" content="https://www.nicolebadotti.com/Images/nicolebadotti.jpg" />
+    <meta property="og:image" content="https://www.nicolebadotti.com/Images/nicole-badotti-home-portrait.jpg" />
     <meta property="og:url" content="https://www.nicolebadotti.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:image:alt" content="Nicole Badotti, Health and Wellness Coach" />
@@ -24,7 +24,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Nicole Badotti | Health and Wellness Coach" />
     <meta name="twitter:description" content="Nicole Badotti helps women move from overwhelm and self-criticism to clarity, confidence and self-respect." />
-    <meta name="twitter:image" content="https://www.nicolebadotti.com/Images/nicolebadotti.jpg" />
+    <meta name="twitter:image" content="https://www.nicolebadotti.com/Images/nicole-badotti-home-portrait.jpg" />
 
     <!-- Favicon -->
     <link rel="shortcut icon" href="/Images/favicon.ico" type="image/x-icon">
@@ -35,30 +35,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Montserrat:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
 
-    <link rel="preload" as="image" href="/Images/nicolebadotti.jpg">
+    <link rel="preload" as="image" href="/Images/nicole-badotti-home-portrait.jpg">
 
     <!-- CSS external file -->
     <link rel="stylesheet" href="./style.css">
-
-    <!-- Consent Mode defaults must run before any Google Analytics request. -->
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-        (function () {
-            var denied = {
-                ad_storage: "denied",
-                analytics_storage: "denied",
-                personalization_storage: "denied",
-                functionality_storage: "denied",
-                security_storage: "granted"
-            };
-            try {
-                var saved = JSON.parse(localStorage.getItem("consentMode") || "null");
-                if (saved && typeof saved === "object") denied = Object.assign(denied, saved);
-            } catch (_) {}
-            window.gtag("consent", "default", denied);
-        }());
-    </script>
 
     <!-- Schema Markup -->
     <script type="application/ld+json">
@@ -110,16 +90,15 @@
         </nav>
 
         <div id="mobile-menu" class="mobile-menu" hidden>
-            <a href="./index.html" onclick="closeMenu()">Home</a>
-            <a href="#about" onclick="closeMenu()">About</a>
-            <a href="/beyond-your-skin.html" onclick="closeMenu()">Programme</a>
-            <a href="#testimonials" onclick="closeMenu()">Testimonials</a>
-            <a href="#contact" onclick="closeMenu()">Contact</a>
+            <a href="./index.html">Home</a>
+            <a href="#about">About</a>
+            <a href="/beyond-your-skin.html">Programme</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#contact">Contact</a>
 
             <a href="#contact"
                 class="cta-button mobile-cta"
-                rel="noopener noreferrer"
-                onclick="closeMenu()">
+                rel="noopener noreferrer">
                 GET IN TOUCH
             </a>
 
@@ -138,7 +117,7 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div>
-            <img src="/Images/nicolebadotti.jpg" alt="Nicole Badotti, Health and Wellness Coach" class="hero-image" fetchpriority="high">
+            <img src="/Images/nicole-badotti-home-portrait.jpg" alt="Nicole Badotti, Health and Wellness Coach" class="hero-image" fetchpriority="high">
         </div>
 
         <div class="hero-text">
@@ -152,7 +131,7 @@
         </div>
     </section>
 
-    <section class="problem-section" aria-labelledby="problem-heading">
+    <section id="why-change-is-hard" class="problem-section" aria-labelledby="problem-heading">
         <div class="problem-inner">
             <h2 id="problem-heading">You know what you should be doing.<br>So why is it still so difficult?</h2>
             <p>You probably know that eating well, staying active, getting enough sleep, and managing stress are important. Yet putting those things into practice consistently isn't always easy.</p>
@@ -169,24 +148,19 @@
         </div>
     </section>
 
-    <section class="change-section" aria-labelledby="change-heading">
-        <div class="about-inner">
-            <div class="about-content">
-                <h2 id="change-heading">Lasting change starts with understanding yourself.</h2>
-                <p>Lasting change is rarely about knowing more, or trying harder. It is about understanding what is shaping your habits in the first place.</p>
-                <p>Knowing what supports your health is important. But knowing how to put that knowledge into practice, consistently and in a way that works for you, is another matter.</p>
-                <p>Your habits don't exist in isolation. They're influenced by your routines, environment, relationships, emotions, beliefs, and everyday responsibilities.</p>
-                <p>That's why my approach goes beyond simply telling you what to eat or how often you exercise.</p>
-                <p>Together, we'll explore the different factors influencing your well-being, identify what you would like to change, and find practical ways to make those changes part of your everyday life.</p>
-                <p><b>Awareness helps you understand what needs to change. Self-respect helps you make yourself a priority.</b></p>
-            </div>
-            <aside class="about-box">
-                <img src="/Images/nicoleb-change.webp" alt="Nicole Badotti" class="about-photo" loading="lazy" decoding="async">
-            </aside>
+    <section id="understanding-yourself" class="change-section" aria-labelledby="change-heading">
+        <div class="about-content">
+            <h2 id="change-heading">Lasting change starts with understanding yourself.</h2>
+            <p>Lasting change is rarely about knowing more, or trying harder. It is about understanding what is shaping your habits in the first place.</p>
+            <p>Knowing what supports your health is important. But knowing how to put that knowledge into practice, consistently and in a way that works for you, is another matter.</p>
+            <p>Your habits don't exist in isolation. They're influenced by your routines, environment, relationships, emotions, beliefs, and everyday responsibilities.</p>
+            <p>That's why my approach goes beyond simply telling you what to eat or how often you exercise.</p>
+            <p>Together, we'll explore the different factors influencing your well-being, identify what you would like to change, and find practical ways to make those changes part of your everyday life.</p>
+            <p><b>Awareness helps you understand what needs to change. Self-respect helps you make yourself a priority.</b></p>
         </div>
     </section>
 
-    <section class="dimensions-section" aria-labelledby="dimensions-heading">
+    <section id="dimensions-of-health" class="dimensions-section" aria-labelledby="dimensions-heading">
         <div class="dimensions-inner">
             <h2 id="dimensions-heading">Your health is more than one habit, one routine, or one number.</h2>
             <p class="dimensions-intro">Your health is how all the different parts of your life fit together. Your priorities will guide our work. We won't try to address everything at once or follow a fixed formula. We will focus on the areas that matter most to you, and find practical ways to support them, one step at a time.</p>
@@ -253,18 +227,18 @@
                 <p>Because taking care of yourself should not come from pressure or harsh self-criticism, but from understanding and kindness.</p>
                 <!-- Professional Badges -->
                 <div class="hero-badges">
-                    <img src="/Images/HCA-badge.webp" alt="HCA Graduate">
-                    <img src="/Images/UKIHCA-badge.webp" alt="UKIHCA Member">
+                    <img src="/Images/hca-graduate-badge.webp" alt="Health Coaches Academy graduate">
+                    <img src="/Images/ukihca-member-badge.webp" alt="UK and International Health Coaching Association member">
                 </div>
             </div>
 
             <aside class="about-box">
-                <img src="/Images/nicole-badotti.webp" alt="Nicole Badotti" class="about-photo">
+                <img src="/Images/nicole-badotti-about-portrait.webp" alt="Nicole Badotti" class="about-photo">
             </aside>
         </div>
     </section>
 
-    <section class="why-section" aria-labelledby="why-heading">
+    <section id="why-work-with-me" class="why-section" aria-labelledby="why-heading">
         <div class="why-inner">
             <div class="why-heading">
                 <h1 class="why-eyebrow" id="why-heading">Why work with me?</h1>
@@ -391,13 +365,13 @@
             </div>
 
             <div class="contact-right">
-                <img src="/Images/nicolebadotti-portrait.webp" alt="Nicole Badotti, Health and Wellness Coach" class="contact-image" loading="lazy">
+                <img src="/Images/nicole-badotti-contact-portrait.webp" alt="Nicole Badotti, Health and Wellness Coach" class="contact-image" loading="lazy">
             </div>
         </div>
     </section>
 
     <!-- Newsletter Banner -->
-    <section class="nb-newsletter" aria-label="Newsletter signup">
+    <section id="newsletter" class="nb-newsletter" aria-label="Newsletter signup">
         <div class="nb-inner">
             <div class="nb-text">
                 <p class="nb-label">Newsletter</p>
@@ -415,7 +389,6 @@
                     <button type="submit">Subscribe</button>
                 </form>
                 <p class="nb-privacy">No spam. Unsubscribe at any time.</p>
-                <p class="nb-success" id="nb-success">Success! You're in.</p>
             </div>
         </div>
     </section>

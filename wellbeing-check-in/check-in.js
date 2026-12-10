@@ -111,11 +111,6 @@
         })[character]);
     }
 
-    function captureAction() {
-        const field = app.querySelector("#checkin-action");
-        if (field) state.action = field.value;
-    }
-
     function focusHeading(message) {
         const heading = app.querySelector("h1");
         if (heading) {
@@ -129,7 +124,7 @@
         const item = questions[state.questionIndex];
         const selected = state.answers[state.questionIndex];
         const number = state.questionIndex + 1;
-        const choices = responseOptions.map((option, index) => `
+        const choices = responseOptions.map(option => `
             <label class="checkin-choice${selected === option ? " is-selected" : ""}">
                 <input type="radio" name="question-answer" value="${option}"${selected === option ? " checked" : ""}>
                 <span>${option}</span>
@@ -326,7 +321,7 @@
                 <div class="priority-options" role="group" aria-label="Choose an area to focus on">${priorityOptions}</div>
                 ${followup}
                 <div class="checkin-actions">
-                    <button class="checkin-back" type="button" data-action="back">Back to Question 7</button>
+                    <button class="checkin-back" type="button" data-action="back">Back to Question ${questions.length}</button>
                     <button class="checkin-restart" type="button" data-action="restart">Restart</button>
                 </div>
             </section>`;
@@ -334,7 +329,6 @@
     }
 
     function render() {
-        captureAction();
         if (state.questionIndex < questions.length) renderQuestion();
         else renderResults();
     }
@@ -344,6 +338,7 @@
         if (!input || !input.checked || state.questionIndex >= questions.length) return;
         state.answers[state.questionIndex] = input.value;
         app.querySelectorAll('input[name="question-answer"]').forEach(option => { option.disabled = true; });
+        app.querySelector(".checkin-choice.is-selected")?.classList.remove("is-selected");
         input.closest(".checkin-choice").classList.add("is-selected");
         if (announcement) announcement.textContent = `${questions[state.questionIndex].area}: ${input.value}.`;
         window.clearTimeout(state.advanceTimer);
@@ -360,7 +355,6 @@
     app.addEventListener("click", event => {
         const downloadPlan = event.target.closest('[data-action="download-plan"]');
         if (downloadPlan) {
-            captureAction();
             downloadActionPlan();
             return;
         }
@@ -388,7 +382,6 @@
 
         const priority = event.target.closest("[data-priority]");
         if (priority) {
-            captureAction();
             const nextPriority = Number(priority.dataset.priority);
             if (nextPriority !== state.priorityIndex) {
                 state.priorityIndex = nextPriority;
@@ -401,7 +394,6 @@
 
         const barrier = event.target.closest("[data-barrier]");
         if (barrier) {
-            captureAction();
             state.barrierIndex = Number(barrier.dataset.barrier);
             render();
         }
