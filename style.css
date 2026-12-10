@@ -1023,6 +1023,7 @@ PROGRAMMES
 
 .right-inner h2 {
     text-align: center;
+    margin-top: 30px;
 }
 
 .right-inner > h2 + p {
@@ -2249,85 +2250,61 @@ body.legal .legal-section a:hover {
     opacity: 0.85;
 }
 
+
+
+
 /* =========================
-SERVICES HERO
+FOUNDATION — FULL-WIDTH LAYOUT
 ========================= */
-body.programmes {
-    background: #fbf3e6;
+
+section#foundation {
+    width: min(100%, 1060px);
+    min-height: auto !important;
+    height: auto;
+    justify-content: flex-start;
+    padding-top: 30px;
+    margin-top: 0;
 }
 
-body.programmes #contact {
-    background: #fbf3e6;
-}
-
-
-body.programmes #the-foundation {
-    background: #fbf3e6;
-    width: 100vw;
-    max-width: none;
-    margin-left: calc(50% - 50vw);
-    margin-right: 0;
-    padding: 20px 0;
-}
-
-body.programmes #the-foundation > * {
-    max-width: 80%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 28px;
-    padding-right: 28px;
-}
-
-
-body.programmes .services-hero {
-    min-height: auto;
-    padding: 40px 10px 15px;
-    background: #fbf3e6;
-    width: 100vw;
-    max-width: none;
-    margin-left: calc(50% - 50vw);
-    margin-right: 0;
-}
-
-body.programmes .services-hero::after {
-    content: '';
+section#foundation .foundation-inner {
     display: block;
-    width: 700px;
-    height: 1px;
-    background: var(--accent);
-    margin: 40px auto 0;
-    opacity: 0.7;
-}
-
-body.programmes .services-hero h1 {
-    font-size: 50px;
-    line-height: 1.02;
-    text-align: center;
-    margin: 20px;
-}
-
-body.programmes .services-intro {
-    max-width: 850px;
+    width: 100%;
+    max-width: 1800px;
     margin: 0 auto;
+}
+
+section#foundation .foundation-content {
+    display: block;
+    width: 100%;
+    max-width: none;
+}
+
+section#foundation h2 {
     text-align: center;
-    font-size: 16px;
-    color: var(--muted);
+    margin: 0 0 35px;
 }
 
-body.programmes .services-toc {
-    margin: 22px auto 0;
-    display: flex;
-    gap: 16px;
-    justify-content: center;
-    flex-wrap: wrap;
+section#foundation p {
+    text-align: left;
+    margin-bottom: 24px;
 }
 
-body.programmes .services-toc a {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 4px;
+section#foundation .foundation-list {
+    display: block;
+    list-style: disc;
+    padding-left: 28px;
+    margin: 0;
+}
+
+section#foundation .foundation-list li {
+    display: list-item;
+    text-align: left;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+section#foundation .foundation-list li:last-child {
+    margin-bottom: 0;
 }
 
 /* =========================
@@ -2986,7 +2963,7 @@ img { max-width: 100%; }
     #preference-modal h2 { font-size: 26px; }
     .testimonial-carousel { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 4px; }
     .testimonial-viewport { min-width: 0; }
-    p { text-align: left; }
+    p { text-align: center; }
 }
 
 @media (min-width: 701px) and (max-width: 980px) {
@@ -3077,8 +3054,7 @@ body.beyond-page {
 }
 
 body.beyond-page > #introduction {
-    width: min(100%, 956px);
-    max-width: 956px;
+    width: min(100%, 1060px);
     margin: 0 auto;
     padding: 60px 28px;
 }
@@ -3143,11 +3119,6 @@ body.beyond-page > #call {
     body.beyond-page > section[id]:not(.nb-newsletter) {
         padding-left: 28px;
         padding-right: 28px;
-    }
-
-    body.beyond-page > section:not(.nb-newsletter) li {
-        padding-left: 20px;
-        padding-right: 20px;
     }
 
     body.beyond-page > #call .contact-image {
