@@ -1949,6 +1949,12 @@ RESPONSIVE
         font-size: 36px;
     }
 
+    h2,
+    #about .about-content h2,
+    body.legal .legal-section h2 {
+        text-align: center;
+    }
+
     h3 {
         font-size: 26px;
     }
@@ -2100,13 +2106,20 @@ RESPONSIVE
         width: 100px;
     }
 
-    .programme-hero-inner {
-        grid-template-columns: 1fr;
-        gap: 10px;
+    #beyond-your-skin .container {
+        display: flex;
+        flex-direction: column;
     }
 
-    .programme-hero-text { order: 1; }
-    .programme-hero-image { order: 3; }
+    .programme-hero-inner {
+        display: contents;
+    }
+
+    .programme-hero-image {
+        order: -1;
+        align-self: center;
+        margin-bottom: 20px;
+    }
 
     #contact {
         padding: 80px 0;
@@ -2692,6 +2705,10 @@ body.beyond-page > :where(main) > #call {
     }
 
     body.beyond-page > :where(main) > #beyond-your-skin {
+        padding: 20px 28px 40px;
+    }
+
+    body.beyond-page > :where(main) > #coaching-approach {
         padding-top: 12px;
     }
 
@@ -2938,9 +2955,9 @@ body.beyond-page > :where(main) > #call {
     }
 
     body.beyond-page > :where(main) > #beyond-your-skin .programme-hero-inner {
-        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
         align-items: stretch;
-        gap: clamp(20px, 2vw, 32px);
+        gap: clamp(28px, 2.75vw, 44px);
         max-width: 1120px;
         margin-inline: auto;
     }
@@ -2954,6 +2971,7 @@ body.beyond-page > :where(main) > #call {
     }
 
     .programme-hero-image {
+        order: -1;
         position: relative;
     }
 
