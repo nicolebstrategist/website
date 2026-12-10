@@ -2209,9 +2209,13 @@ RESPONSIVE
         text-align: center;
     }
 
+    .nb-newsletter .nb-label,
+    .nb-heading {
+        text-align: center;
+    }
+
     .nb-heading {
         font-size: 20px;
-        text-align: center;
     }
 
     .nb-newsletter {

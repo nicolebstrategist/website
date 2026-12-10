@@ -3,7 +3,7 @@
 
     const questions = [
         { area: "Energy", prompt: "How often do you feel energised and able to manage your everyday activities?" },
-        { area: "Nutrition", prompt: "How often do your eating habits support your energy, health, and overall well-being?" },
+        { area: "Nutrition", prompt: "How often do your eating habits support your energy, health, and overall wellbeing?" },
         { area: "Movement", prompt: "How often do you make time for physical activity that feels enjoyable and appropriate for you?" },
         { area: "Sleep", prompt: "How often do you get enough restful sleep to feel recovered and ready for the day?" },
         { area: "Stress", prompt: "How often do you feel able to manage everyday stress and make time to recharge?" },
@@ -29,7 +29,7 @@
             options: ["Finding time to plan and prepare meals", "Knowing what works for me", "Emotional or habitual eating", "Maintaining consistency", "Something else"],
             suggestions: [
                 "Choose one meal this week that could be easier to plan, and identify one small way to simplify it.",
-                "Notice how different meals leave you feeling, without judging or trying to change anything right away.",
+                "Notice how different meals leave you feeling, without judging or trying to change anything straight away.",
                 "When you notice an eating pattern, pause and consider what else you might need in that moment.",
                 "Choose one eating habit that already feels manageable and focus on that first.",
                 "Notice one thing that helps food choices feel easier or more supportive for you."
@@ -50,7 +50,7 @@
             question: "What do you think most affects your sleep?",
             options: ["Difficulty switching off mentally", "An inconsistent routine", "Stress or worries", "Not having enough time to sleep", "Something else"],
             suggestions: [
-                "Try a short wind-down activity before bed and notice whether it helps you switch gears.",
+                "Try a short wind-down activity before bed and notice whether it helps you switch off.",
                 "Choose one gentle cue to repeat before bed, such as dimming a light or putting your phone aside.",
                 "Write down one worry and a possible next step earlier in the evening, if that feels useful.",
                 "Look for one small opportunity to protect a little more time for rest this week.",
@@ -86,7 +86,7 @@
                 "Attach a small version of the habit to something you already do, so it can flex with your schedule.",
                 "Make one habit smaller and easier to fit into an ordinary day.",
                 "Reduce one step of friction around a habit you want to continue, such as preparing what you need in advance.",
-                "Decide on one kind next step you could take after a disruption, without needing to start over.",
+                "Decide on one kind next step you could take after a disruption, without needing to start again.",
                 "Identify the smallest next step that would make a habit easier to return to."
             ]
         }
@@ -169,15 +169,15 @@
         let y = 21;
 
         doc.setProperties({
-            title: "My Well-being Action Plan",
-            subject: "Personal well-being action plan",
+            title: "My Wellbeing Action Plan",
+            subject: "Personal wellbeing action plan",
             author: "Nicole Badotti"
         });
 
         doc.setFont("times", "bold");
         doc.setFontSize(22);
         doc.setTextColor(...accent);
-        doc.text("My Well-being Action Plan", margin, y);
+        doc.text("My Wellbeing Action Plan", margin, y);
 
         y += 12;
         doc.setDrawColor(...divider);
