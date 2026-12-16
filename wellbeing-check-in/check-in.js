@@ -307,7 +307,7 @@
                     <div class="checkin-closing">
                         <h2>Would you like some support?</h2>
                         <p>If you’d like to talk through what’s getting in the way and explore how coaching could help, I’d be happy to hear from you.</p>
-                        <a class="cta-button" href="https://calendly.com/nicolebadotti/initial-consultation" target="_blank" rel="noopener noreferrer">Book a free 30-minute call</a>
+                        <a class="cta-button" href="https://calendly.com/nicolebadotti/initial-consultation" target="_blank" rel="noopener noreferrer">BOOK A COMPLIMENTARY CALL</a>
                     </div>`;
             }
         }
