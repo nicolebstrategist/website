@@ -19,7 +19,7 @@
             suggestions: [
                 "Notice when your energy feels highest and lowest during the day, and what is happening around those times.",
                 "Try a brief pause between two responsibilities and notice whether it gives you a moment to reset.",
-                "Identify one part of your daily routine that feels draining and consider one small adjustment.",
+                "Identify one part of your daily routine that feels draining and consider one small adjustment. For example, lay out your clothes the night before a busy morning.",
                 "Notice how your energy changes after meals or snacks, without judging your choices.",
                 "Check in with your energy at a few points today and note one thing that may have influenced it."
             ]
@@ -28,10 +28,10 @@
             question: "What do you find most challenging about your eating habits?",
             options: ["Finding time to plan and prepare meals", "Knowing what works for me", "Emotional or habitual eating", "Maintaining consistency", "Something else"],
             suggestions: [
-                "Choose one meal this week that could be easier to plan, and identify one small way to simplify it.",
+                "Choose one meal this week that could be easier to plan, and identify one small way to simplify it. For example, cook an extra portion at dinner for tomorrow’s lunch.",
                 "Notice how different meals leave you feeling, without judging or trying to change anything straight away.",
                 "When you notice an eating pattern, pause and consider what else you might need in that moment.",
-                "Choose one eating habit that already feels manageable and focus on that first.",
+                "Choose one eating habit that already feels manageable and focus on that first. For example, keep a favourite snack in your bag.",
                 "Notice one thing that helps food choices feel easier or more supportive for you."
             ]
         },
@@ -39,11 +39,11 @@
             question: "What makes it difficult to move your body regularly?",
             options: ["Lack of time", "Low energy or motivation", "Not finding activities I enjoy", "Difficulty fitting movement into my routine", "Something else"],
             suggestions: [
-                "Choose one enjoyable activity that fits into a short part of your week.",
+                "Choose one enjoyable activity that fits into a short part of your week. For example, dance to one song while dinner cooks.",
                 "Try a gentle five-minute movement break and notice how it feels for you.",
                 "List two kinds of movement you have enjoyed before and consider trying one again.",
                 "Pair a short movement break with a routine you already have.",
-                "Experiment with one small, enjoyable way to move that feels appropriate for you."
+                "Experiment with one small, enjoyable way to move that feels appropriate for you. For example, take a short walk with a friend."
             ]
         },
         {
@@ -53,7 +53,7 @@
                 "Try a short wind-down activity before bed and notice whether it helps you switch off.",
                 "Choose one gentle cue to repeat before bed, such as dimming a light or putting your phone aside.",
                 "Write down one worry and a possible next step earlier in the evening, if that feels useful.",
-                "Look for one small opportunity to protect a little more time for rest this week.",
+                "Look for one small opportunity to protect a little more time for rest this week. For example, finish watching television ten minutes earlier.",
                 "Notice what is different on a night when your sleep feels more restful."
             ]
         },
@@ -76,18 +76,18 @@
                 "Pause once today and ask yourself what you need in this moment.",
                 "Try a small, guilt-free pause and remind yourself that your needs matter too.",
                 "Take a few quiet minutes to write down what has been taking your attention and what matters to you.",
-                "Notice one moment when you could make a little space for your own needs."
+                "Notice one moment when you could make a little space for your own needs. For example, sit outside for five minutes after lunch."
             ]
         },
         {
             question: "What tends to get in the way of maintaining healthy habits?",
             options: ["An unpredictable schedule", "Setting unrealistic expectations", "Losing motivation", "Difficulty managing setbacks", "Something else"],
             suggestions: [
-                "Attach a small version of the habit to something you already do, so it can flex with your schedule.",
-                "Make one habit smaller and easier to fit into an ordinary day.",
+                "Choose something you already do every day and use it as a reminder for a small habit. For example, you might stretch for two minutes while waiting for your morning coffee.",
+                "Make one habit smaller and easier to fit into an ordinary day. For example, start with a five-minute walk.",
                 "Reduce one step of friction around a habit you want to continue, such as preparing what you need in advance.",
-                "Decide on one kind next step you could take after a disruption, without needing to start again.",
-                "Identify the smallest next step that would make a habit easier to return to."
+                "Decide on one kind next step you could take after a disruption, without needing to start again. For example, if you miss your morning walk, take a short stroll after lunch.",
+                "Identify the smallest next step that would make a habit easier to return to. For example, put your walking shoes by the door."
             ]
         }
     ];
@@ -136,6 +136,7 @@
                     <div class="checkin-progress-label"><span>Question ${number} of ${questions.length}</span><span>${Math.round((state.questionIndex / questions.length) * 100)}%</span></div>
                     <progress max="${questions.length}" value="${state.questionIndex}" aria-label="${state.questionIndex} of ${questions.length} questions completed"></progress>
                 </div>
+                ${number === 1 ? '<p class="checkin-intro">Think about how you’ve been feeling over the past two weeks. Choose the answers that feel closest to your experience.</p>' : ""}
                 <h1 id="question-heading">${item.area}</h1>
                 <p class="checkin-prompt">${item.prompt}</p>
                 <fieldset class="checkin-answers">
@@ -270,7 +271,7 @@
         doc.text("nicolebadotti.com", pageWidth - margin, footerY, { align: "right" });
 
         try {
-            doc.save("my-well-being-action-plan.pdf");
+            doc.save("my-wellbeing-action-plan.pdf");
         } catch (error) {
             if (announcement) announcement.textContent = "The PDF could not be downloaded. Please try again.";
         }
@@ -304,10 +305,9 @@
                     <p class="checkin-local-note">Your response stays in this page and is not saved or sent anywhere.</p>
                     <button class="cta-button checkin-download" type="button" data-action="download-plan">Download my action plan</button>
                     <div class="checkin-closing">
-                        <h2>Your next step starts with you.</h2>
-                        <p>You don't need to change everything at once. Understanding what matters to you and recognising what might be getting in your way can be a valuable starting point. Choose one small step and give yourself the opportunity to build from there.</p>
-                        <p class="checkin-invitation">Would you like support turning your reflections into meaningful changes?</p>
-                        <a class="cta-button" href="https://calendly.com/nicolebadotti/initial-consultation" target="_blank" rel="noopener noreferrer">BOOK A FREE CALL</a>
+                        <h2>Would you like some support?</h2>
+                        <p>If you’d like to talk through what’s getting in the way and explore how coaching could help, I’d be happy to hear from you.</p>
+                        <a class="cta-button" href="https://calendly.com/nicolebadotti/initial-consultation" target="_blank" rel="noopener noreferrer">Book a free 30-minute call</a>
                     </div>`;
             }
         }

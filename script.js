@@ -157,6 +157,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     if (acceptButton) acceptButton.addEventListener("click", () => saveConsent(consentAccepted));
     if (declineButton) declineButton.addEventListener("click", () => saveConsent(consentDenied));
+    document.getElementById("cookie-settings")?.addEventListener("click", openPreferences);
+    if (location.hash === "#cookie-settings") openPreferences();
     if (customiseButton) customiseButton.addEventListener("click", openPreferences);
     const saveButton = document.getElementById("save-preferences");
     const acceptFromModal = document.getElementById("preference-accept-all");

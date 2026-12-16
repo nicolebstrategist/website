@@ -226,6 +226,7 @@ body.check-in-page {
     margin-bottom: 8px;
 }
 
+.checkin-intro,
 .checkin-results-intro {
     margin-bottom: 24px;
     text-align: left;
@@ -409,19 +410,6 @@ body.check-in-page {
     margin: 0;
     text-align: center;
     font-size: 14px;
-}
-
-.checkin-legal {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 20px;
-}
-
-.checkin-footer a {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 2px;
 }
 
 @media (max-width: 980px) {
