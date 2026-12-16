@@ -317,7 +317,9 @@ HERO
     margin: 0 auto;
 }
 
-.problem-inner h2 {
+.problem-inner h2,
+#change-heading,
+#dimensions-heading {
     max-width: 850px;
     margin: 0 auto 28px;
     text-align: center;
@@ -490,10 +492,6 @@ ABOUT
     padding: 0;
 }
 
-#change-heading {
-    text-align: center;
-}
-
 .change-section .about-content {
     width: 100%;
     max-width: 976px;
@@ -510,12 +508,6 @@ ABOUT
 .dimensions-inner {
     max-width: 1240px;
     margin: 0 auto;
-}
-
-.dimensions-inner > h2 {
-    max-width: 920px;
-    margin: 0 auto 18px;
-    text-align: center;
 }
 
 .dimensions-intro {
@@ -2613,16 +2605,29 @@ body.beyond-page > :where(main) > #call {
         line-height: 1.35;
     }
 
+    #other-coaching-options .coaching-option h3 {
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    #other-coaching-options .coaching-option h4 {
+        font-size: 18px;
+        font-weight: 500;
+    }
+
     main p,
     #coaching-approach p,
     #other-coaching-options p,
-    #collaboration p,
     .why-card p,
     .dimensions-intro {
         text-align: left;
     }
 
-    body.beyond-page :is(#beyond-your-skin, #coaching-approach, #collaboration, #call) p {
+    #collaboration p {
+        text-align: center;
+    }
+
+    body.beyond-page :is(#beyond-your-skin, #coaching-approach, #call) p {
         max-width: 850px;
         margin-inline: auto;
         text-align: justify;
@@ -2675,6 +2680,11 @@ body.beyond-page > :where(main) > #call {
 
     #about .about-inner {
         gap: 24px;
+    }
+
+    #about .about-content h2 {
+        align-self: stretch;
+        text-align: center;
     }
 
     #about .about-content,
