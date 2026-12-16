@@ -1312,7 +1312,7 @@ body.beyond-page > :where(main) > #collaboration {
 
 #collaboration p {
     margin: 0 0 12px;
-    text-align: justify;
+    text-align: center;
 }
 
 #collaboration p:last-child {
@@ -2861,7 +2861,6 @@ body.beyond-page > :where(main) > #call {
     main p,
     #coaching-approach p,
     #other-coaching-options p,
-    #collaboration p,
     .why-card p,
     .dimensions-intro {
         text-align: left;
