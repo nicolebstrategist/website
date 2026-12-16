@@ -374,7 +374,7 @@ HERO
 .hero-text .cta-button {
     align-self: center;
     margin-top: 20px;
-    margin-bottom: 40px;
+    margin-bottom: 0;
     display: inline-flex;
 }
 
@@ -1025,11 +1025,23 @@ body.programmes #contact .contact-right {
     height: 100%;
 }
 
+.contact-intro {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+#contact .contact-intro p {
+    contain: inline-size;
+    width: min(100cqi, calc(100% + 40px));
+    margin-inline: max(-20px, calc(50% - 50cqi));
+}
+
 #contact h2 {
-    margin: 0;
+    margin: 0 0 50px;
     font-size: 44px;
     line-height: 0.95;
-    text-align: left;
+    text-align: center;
 }
 
 #contact p {
@@ -1052,15 +1064,12 @@ body.programmes #contact .contact-right {
     margin-top: 40px;
 }
 
-#contact .bee-icon {
-    margin-top: 0;
-}
-
 /* =========================
 CONTACT FORM
 ========================= */
 
 .contact-form{
+    container-type: inline-size;
     width: 100%;
     max-width: 640px;
     margin: 0 auto;
@@ -1128,7 +1137,7 @@ CONTACT FORM
 }
 
 .form-field textarea{
-    height: 140px;
+    height: 120px;
     resize: none;
 }
 
@@ -1159,12 +1168,6 @@ CONTACT FORM
 
 .send-form:hover .send-text{
     text-decoration: underline;
-}
-
-.send-form img{
-    width: 16px;
-    height: auto;
-    display: block;
 }
 
 .send-form:hover{
@@ -1949,6 +1952,10 @@ JOURNEY SECTION
 RESPONSIVE
 ========================= */
 @media (max-width: 980px) {
+    .contact-break {
+        display: none;
+    }
+
     .mobile-menu:not([hidden]) {
         display: block;
     }
@@ -2193,17 +2200,12 @@ RESPONSIVE
     }
 
     .form-field textarea{
-        height: 120px;
+        height: 100px;
     }
 
     .send-form{
         align-self: center;
         margin-top: 6px;
-    }
-
-    #contact .bee-icon {
-        margin-left: auto;
-        margin-right: auto;
     }
 
     #coaching-approach h2,
@@ -2686,6 +2688,10 @@ body.beyond-page > :where(main) > #call {
         gap: 24px;
     }
 
+    #contact h2 {
+        margin-bottom: 24px;
+    }
+
     #contact .contact-left {
         gap: 24px;
     }
@@ -2852,8 +2858,7 @@ body.beyond-page > :where(main) > #call {
     #other-coaching-options p,
     #collaboration p,
     .why-card p,
-    .dimensions-intro,
-    #contact .contact-form p {
+    .dimensions-intro {
         text-align: left;
     }
 
@@ -2894,7 +2899,12 @@ body.beyond-page > :where(main) > #call {
         padding-top: clamp(24px, 3vw, 48px);
     }
 
-    #home,
+    #home {
+        grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+        gap: clamp(24px, 2.5vw, 40px);
+        min-height: 0;
+    }
+
     #contact .contact-inner,
     .call-inner {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2920,10 +2930,6 @@ body.beyond-page > :where(main) > #call {
         grid-template-columns: minmax(0, 1fr) minmax(0, min(42%, var(--tall-portrait-width)));
     }
 
-    .hero-text .cta-button {
-        margin-bottom: 0;
-    }
-
     #about .about-content {
         min-height: 0;
         padding: 0;
@@ -2932,6 +2938,10 @@ body.beyond-page > :where(main) > #call {
 
     #about .about-content .hero-badges {
         margin-block: 10px 0;
+    }
+
+    #contact h2 {
+        margin-bottom: 24px;
     }
 
     #contact .contact-left {
